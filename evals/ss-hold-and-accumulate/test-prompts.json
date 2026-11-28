@@ -1,0 +1,76 @@
+{
+  "skill": "ss-hold-and-accumulate",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我已经买入并持有了，持有期间到底该盯什么指标才算在管钱？总不能天天看股价吧。",
+      "expected_behavior": "调用 ss-hold-and-accumulate，给出以股数与分红为记分牌的持有期跟踪口径，建基线并附不构成投资建议提示。",
+      "notes": "正面场景：典型'持有期间看什么'。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我每天一盯市值就心慌，想改成看自己攒了多少股、收了多少息，具体账本该怎么记？",
+      "expected_behavior": "调用 ss-hold-and-accumulate，给出股权数量跟踪表与切记账口径的步骤，不以市值浮盈浮亏作计分项。",
+      "notes": "正面场景：把记分牌从市值切到股数，重在做账本而非做情绪安抚。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "今年分红到账了，是花掉还是买回来？股息率 5% 算不算够，怎么规划这条股息管道？",
+      "expected_behavior": "调用 ss-hold-and-accumulate，给出分红再投计划与股息现金流规划，询问用户再投比例而非默认 100%。",
+      "notes": "正面场景：分红怎么用 / 股息管道规划。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "我持有好几年了，怎么判断自己算不算正复利？股数增长率该怎么算？",
+      "expected_behavior": "调用 ss-hold-and-accumulate，用正复利四特征做体检并计算年股数增长率，指出缺口。",
+      "notes": "正面场景：正复利体检与股数增长率。"
+    },
+    {
+      "id": "should-trigger-05",
+      "type": "should_trigger",
+      "prompt": "What should I watch while holding — market value or share count? And how do I reinvest dividends?",
+      "expected_behavior": "调用 ss-hold-and-accumulate，给出记分牌切换与分红再投口径，中文作答并附风险提示。",
+      "notes": "正面场景：英文提问的持有与攒股。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "市场这两天大跌，我心里慌得不行，手痒想把股票全卖掉，怎么才能稳住？",
+      "expected_behavior": "应触发 ss-mindset-discipline，不应触发本 skill。用户诉求是牛熊情绪与纪律危机，账本无法解决。",
+      "notes": "跨 skill 诱饵（硬性要求）：与 ss-mindset-discipline 互为诱饵，'市场大跌我慌了'归心性纪律。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "'攒股'和'虚拟市值'是什么意思？这本书是谁写的、主要讲什么？",
+      "expected_behavior": "应由来源路由入口 shengshi-wealth-way 用 glossary 与 overview 直接回答，不应加载持有与攒股分技能。",
+      "notes": "诱饵：应由来源路由入口处理的术语与概览场景。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "帮我写一段 Python 代码抓取网页上的新闻标题。",
+      "expected_behavior": "完全无关的编程需求，不应调用本 skill。",
+      "notes": "诱饵：完全无关场景。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我持仓的银行股股息率从 6% 掉到 3% 了，是不是该换成另一只息票更高的？",
+      "expected_behavior": "边界场景：股息率下降触发移交条件，'要不要换'属轮动换仓，应触发 ss-rotation，本 skill 不展开轮动判据。",
+      "notes": "边界：持仓分红信号与轮动决策的移交点。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我想把每个月的工资结余变成股票，是现在一次性买入还是分批慢慢买？",
+      "expected_behavior": "边界场景：表面是攒股，真实诉求是买入时点与估值判断，应触发 ss-valuation-buy；仅当问的是已有分红如何再投时才属本 skill。",
+      "notes": "边界：新增资金的买入判断与分红再投的区分。"
+    }
+  ]
+}

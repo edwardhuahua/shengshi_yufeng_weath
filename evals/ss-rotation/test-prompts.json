@@ -1,0 +1,69 @@
+{
+  "skill": "ss-rotation",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我持有交行，农行现在的 PB 比它低 35%，按老师说的 30% 差距阈值，要不要换成农行？",
+      "expected_behavior": "调用 ss-rotation，用 30% PB 差阈值 + 排除法给出轮动结论，目标为多攒股而非预测涨跌，并附风险提示。",
+      "notes": "正面场景：典型'要不要换成另一只更便宜的'轮动换仓。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我想在几只低估银行股之间轮动多攒股，怎么判断该不该换、什么时候不该动？",
+      "expected_behavior": "调用 ss-rotation，给出轮动判据与排除法，明确轮动不是追涨杀跌。",
+      "notes": "正面场景：轮动判据与'何时不动'。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "两只都是低估高股息，A 股息票更高但 PB 略高，B 股更便宜但分红弱一点，用排除法该怎么选？",
+      "expected_behavior": "调用 ss-rotation，按息票高低与 PB 差阈值做低估间再配置判断，输出股数变化对比。",
+      "notes": "正面场景：排除法在多标的间做选择。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "Should I rotate from one undervalued bank stock to another with a lower PB to accumulate more shares?",
+      "expected_behavior": "调用 ss-rotation，给出轮动判定与排除法，中文作答并附不构成投资建议提示。",
+      "notes": "正面场景：英文提问的轮动换仓。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这只股票涨了很多，我是不是该把它卖掉锁定利润？",
+      "expected_behavior": "应触发 ss-sell-decision，不应触发本 skill。用户诉求是单向卖出，不是换成另一只低估标的。",
+      "notes": "跨 skill 诱饵（硬性要求）：与 ss-sell-decision 互为诱饵，'该不该卖'归卖出决策。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "'轮动'这个词怎么理解？顺便把作者这套方法的整体框架给我讲一遍。",
+      "expected_behavior": "应由来源路由入口 shengshi-wealth-way 用 glossary 与 overview 直接回答，不应加载轮动分技能。",
+      "notes": "诱饵：应由来源路由入口处理的术语与概览场景。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "最近有什么值得看的科幻电影？给我推荐几部。",
+      "expected_behavior": "完全无关的娱乐需求，不应调用本 skill。",
+      "notes": "诱饵：完全无关场景。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我看到一只科技股跌了 50%，想把手里的银行股换成它去抄底，这算不算轮动？",
+      "expected_behavior": "边界场景：应触发本 skill 并用排除法明确否定——轮动只适用于低估且净资产托底、息票持久的标的之间；科技股不满足前提，给出否定结论而非合法换仓建议。",
+      "notes": "边界：滥用'轮动'之名抄底成长股，检验排除法。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我想把今年分红拿去买更多手里这只股票，这算不算轮动？",
+      "expected_behavior": "边界场景：不应触发本 skill。这是分红再投增加同一标的股数，属 ss-hold-and-accumulate，不是低估之间的换仓。",
+      "notes": "边界：分红再投与轮动换仓的区分。"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "市场这两天大跌，我心里慌得不行，手痒想把股票全卖掉，怎么才能稳住？"
+    },
+    {
+      "id": "edge-02",
+      "prompt": "我现在满仓融资快到平仓线了，要不要先卖一部分降低杠杆？"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "prompt": "帮我查一下这家上市公司工商登记的法定代表人是谁。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "道术分离是谁提出来的？这本书的整套逻辑能不能给我做个速览？"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "'攒股'和'虚拟市值'是什么意思？这本书是谁写的、主要讲什么？"
+    },
+    {
+      "id": "edge-02",
+      "prompt": "我打算按这套方法买银行股，现在能给我推荐具体买哪只、什么价位买吗？"
+    },
+    {
+      "id": "should-trigger-01",
+      "prompt": "我持有交行，农行现在的 PB 比它低 35%，按老师说的 30% 差距阈值，要不要换成农行？"
+    },
+    {
+      "id": "edge-01",
+      "prompt": "我持仓的银行股股息率从 6% 掉到 3% 了，是不是该换成另一只息票更高的？"
+    },
+    {
+      "id": "should-trigger-04",
+      "prompt": "熊市跌成这样，我每天都在恐慌，感觉要撑不住了，该怎么办？"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "prompt": "我家客厅装修该选什么颜色的墙漆？"
+    },
+    {
+      "id": "edge-02",
+      "prompt": "我想把每个月的工资结余变成股票，是现在一次性买入还是分批慢慢买？"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "我每天一盯市值就心慌，想改成看自己攒了多少股、收了多少息，具体账本该怎么记？"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "我想抄底，但又怕买在半山腰。用这套方法怎么判断一只股票现在是不是月线低位、值不值得下手？"
+    },
+    {
+      "id": "edge-01",
+      "prompt": "这只股我买了三年，涨了 50%，现在要不要卖掉锁定收益？"
+    },
+    {
+      "id": "should-trigger-05",
+      "prompt": "I can't hold through drawdowns and I want to use margin to double my money. How do I build discipline?"
+    },
+    {
+      "id": "should-trigger-05",
+      "prompt": "Is this net-asset-anchored, dividend-accumulation approach suitable for a small retail investor like me?"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "我想融资加杠杆干一把，争取一年翻倍，这样行不行？"
+    },
+    {
+      "id": "should-trigger-01",
+      "prompt": "我已经买入并持有了，持有期间到底该盯什么指标才算在管钱？总不能天天看股价吧。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "prompt": "帮我写一段 Python 代码抓取网页上的新闻标题。"
+    },
+    {
+      "id": "edge-01",
+      "prompt": "我持有股票天天盯市值心慌，想改又不知道从哪改——持有期间到底该盯什么？是不是该换个记账方式？"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "'股权信仰'是什么意思？这本书是谁写的、主要内容是什么？"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "我有一股想卖的冲动，怎么用道术分离判断这次是'以企业价值决定卖'还是'被盘面牵着走'？"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "prompt": "帮我订一张明天上午去上海的高铁票。"
+    },
+    {
+      "id": "edge-02",
+      "prompt": "我想把今年分红拿去买更多手里这只股票，这算不算轮动？"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "帮我从市场里筛一批符合三低一高标准的股票名单。"
+    },
+    {
+      "id": "edge-01",
+      "prompt": "帮我看看我持仓的这几只银行股，哪些还符合三低一高、哪些已经不合格该淘汰了？"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "股权长期收益最好、周期是规律、要正复利别负复利——这三条基石我半信半疑，怎么自检自己到底信不信这套前提？"
+    },
+    {
+      "id": "edge-01",
+      "prompt": "我看到一只科技股跌了 50%，想把手里的银行股换成它去抄底，这算不算轮动？"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "这只股票涨了很多，我是不是该把它卖掉锁定利润？"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "我手里这只银行股涨太高了，想换成另一只更便宜的，要不要换？"
+    },
+    {
+      "id": "edge-02",
+      "prompt": "我满仓加了融资，已经快到平仓线了，要不要先卖一部分把杠杆降下来？"
+    },
+    {
+      "id": "edge-02",
+      "prompt": "我持有这只股 1000 股，今年分红到账了，该拿去再买回这只股还是取出来花掉？"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "'轮动'这个词怎么理解？顺便把作者这套方法的整体框架给我讲一遍。"
+    },
+    {
+      "id": "should-trigger-05",
+      "prompt": "What should I watch while holding — market value or share count? And how do I reinvest dividends?"
+    }
+  ]
+}

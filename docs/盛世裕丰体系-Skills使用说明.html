@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盛世裕丰财富之道 · Skills 使用说明</title>
+<style>
+:root{
+  --ink:#1a2233; --ink2:#4a5568; --muted:#7b8794;
+  --gold:#a67c2e; --gold-l:#f6ecd8; --gold-b:#e3cf9f;
+  --navy:#16324f; --navy-l:#eef3f8;
+  --red:#b5342e; --red-l:#fbecea;
+  --green:#2f6b4f; --green-l:#eaf4ee;
+  --bg:#f7f5f0; --card:#ffffff; --line:#e4e0d6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  line-height:1.75;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+header.hero{background:linear-gradient(135deg,#16324f 0%,#22415f 55%,#2d4a63 100%);color:#fff;
+  padding:56px 28px 48px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-90px;top:-90px;width:360px;height:360px;
+  border:1px solid rgba(227,207,159,.28);border-radius:50%;box-shadow:0 0 0 36px rgba(227,207,159,.06),0 0 0 72px rgba(227,207,159,.04)}
+.hero-in{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{letter-spacing:.28em;font-size:12px;color:var(--gold-b);font-weight:700;margin-bottom:14px}
+h1{font-size:38px;line-height:1.3;margin:0 0 14px;font-weight:800;letter-spacing:.02em}
+.hero p.lead{font-size:17px;max-width:820px;color:#dce6ef;margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(227,207,159,.28);border-radius:8px;
+  padding:11px 18px;min-width:130px}
+.stat b{display:block;font-size:23px;color:#f0d9a4;line-height:1.2}
+.stat span{font-size:12px;color:#c3d0dc}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;
+  margin:28px 0 34px;box-shadow:0 2px 10px rgba(22,50,79,.05)}
+nav.toc b{display:block;font-size:13px;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+nav.toc a{display:inline-block;margin:4px 16px 4px 0;color:var(--navy);text-decoration:none;font-size:14px}
+nav.toc a:hover{text-decoration:underline;color:var(--gold)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px 34px;margin-bottom:24px;
+  box-shadow:0 2px 10px rgba(22,50,79,.04)}
+h2{font-size:24px;margin:0 0 6px;color:var(--navy);border-bottom:2px solid var(--gold-l);padding-bottom:12px}
+h2 .num{color:var(--gold);font-size:15px;margin-right:10px;letter-spacing:.1em}
+h3{font-size:18px;margin:26px 0 10px;color:var(--navy)}
+h4{font-size:15px;margin:18px 0 6px;color:var(--ink)}
+p{margin:10px 0}
+.quote{border-left:4px solid var(--gold);background:var(--gold-l);padding:12px 18px;margin:14px 0;
+  color:#5c4a2c;font-size:14px;border-radius:0 6px 6px 0}
+.quote .src{display:block;margin-top:6px;font-size:12px;color:#8b744c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:var(--navy-l);border:1px solid #d9e3ec;border-radius:8px;padding:16px 18px}
+.box.gold{background:var(--gold-l);border-color:var(--gold-b)}
+.box.red{background:var(--red-l);border-color:#eecdc9}
+.box.green{background:var(--green-l);border-color:#cfe3d6}
+.box h4{margin-top:0;color:var(--navy)}
+.box ul{margin:8px 0 0;padding-left:20px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:600;font-size:13px}
+tr:nth-child(even) td{background:#faf9f6}
+code{background:#eef1f4;padding:2px 7px;border-radius:4px;font-size:13px;color:#8f3b2f;
+  font-family:"SFMono-Regular",Consolas,monospace}
+pre.code{background:#1f2d3d;color:#e8eef5;padding:14px 18px;border-radius:8px;font-size:12.5px;
+  line-height:1.85;margin:10px 0 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-all;
+  font-family:"SFMono-Regular",Consolas,monospace}
+pre.code code{background:none;color:inherit;padding:0;font-size:inherit}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-size:11px;padding:2px 9px;border-radius:20px;margin-right:6px}
+.tag.g{background:var(--gold)}
+.tag.r{background:var(--red)}
+.tag.gr{background:var(--green)}
+.skill{border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:8px;padding:20px 22px;margin:18px 0;
+  background:#fff}
+.skill.gold{border-left-color:var(--gold)}
+.skill h3{margin:0 0 4px;font-size:19px}
+.skill .slug{font-family:monospace;font-size:12px;color:var(--muted);margin-bottom:12px}
+.skill .row{margin:8px 0}
+.skill .row b{display:inline-block;min-width:88px;color:var(--navy);font-size:13px}
+.skill ul{margin:6px 0;padding-left:22px}
+.prompt{background:#f4f6f8;border:1px dashed #c7d2dc;border-radius:6px;padding:10px 14px;margin:6px 0;
+  font-size:14px;color:#33465a}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}
+.flow .node{background:var(--navy);color:#fff;border-radius:6px;padding:9px 13px;font-size:13px}
+.flow .node.gold{background:var(--gold)}
+.flow .arrow{color:var(--gold);font-weight:700}
+ol.steps{padding-left:24px}
+ol.steps li{margin:8px 0}
+.warn{background:var(--red-l);border:1px solid #eecdc9;border-radius:8px;padding:18px 22px;margin-top:24px}
+.warn h3{margin-top:0;color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 0 0}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:29px}section{padding:22px 20px}}
+@media print{header.hero{background:#16324f!important;-webkit-print-color-adjust:exact}section{break-inside:avoid;box-shadow:none}nav.toc{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">CANJIE DISTILLATION · 场景化技能包</div>
+    <h1>盛世裕丰财富之道 · Skills 使用说明</h1>
+    <p class="lead">一套从 7 份、约 150 万字原始资料中蒸馏出的价值投资体系，已编译为「1 个总入口 + 7 个场景技能」。本说明介绍整体思想、关键信息、每个技能的触发条件与用法，以及如何把它们接入日常决策。</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>可调用入口</span></div>
+      <div class="stat"><b>101</b><span>验证前候选</span></div>
+      <div class="stat"><b>7</b><span>场景卡片</span></div>
+      <div class="stat"><b>95.5%</b><span>盲测通过率</span></div>
+      <div class="stat"><b>24</b><span>核心术语</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc">
+  <b>目录</b>
+  <a href="#s1">一、整体思想</a>
+  <a href="#s2">二、关键信息速览</a>
+  <a href="#s3">三、技能清单与安装位置</a>
+  <a href="#s4">四、怎么用：调用方式</a>
+  <a href="#s5">五、七个场景技能详解</a>
+  <a href="#s6">六、防混淆对照表</a>
+  <a href="#s7">七、典型工作流示例</a>
+  <a href="#s8">八、质量证据与边界</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="num">01</span>整体思想</h2>
+  <div class="quote">以净资产为锚、以股权为财富本体，在月线低位买入低估优质股权并长期攒股吃息，靠复利与周期规律让财富自己生长。
+    <span class="src">— 全套体系的一句话主旨（来自整书理解）</span>
+  </div>
+  <p>作者盛世裕丰是一位有近 30 年 A 股实盘经验的私营业者。他要回答的问题是：没有内幕、没有团队、只有工资积蓄的普通人，如何在波动与投机陷阱中，用一套可复制、可坚守的方法积累财富？他的答案不是"价值投资"四个字，而是一套<strong>把理念变成可检查记分牌</strong>的操作体系。</p>
+
+  <h3>1. 三基石（世界观前提）</h3>
+  <div class="grid3">
+    <div class="box"><h4>股权</h4><p>股权是长期收益率最好的资产、真正的财富机器。把它当收租资产，而非交易筹码。</p></div>
+    <div class="box"><h4>周期</h4><p>牛熊周期是股市不变的规律，均值回归是背后的机制。不猜顶底，只在位置极端时行动。</p></div>
+    <div class="box"><h4>复利</h4><p>正复利是财富加速器；1%–3% 的平庸正收益被作者视作"等同负复利"，复利要讲质量。</p></div>
+  </div>
+
+  <h3>2. 三层思维（诊断语言）</h3>
+  <table>
+    <tr><th>层次</th><th>任务</th><th>典型错误</th></tr>
+    <tr><td><strong>第一层 · 正向思维</strong></td><td>研究企业：企业好不好</td><td>只停在"增长快，贵点也值"</td></tr>
+    <tr><td><strong>第二层 · 逆向思维</strong></td><td>思考市场博弈：价格好不好</td><td>跳过价格检验，为预期付高价</td></tr>
+    <tr><td><strong>第三层 · 财富思维</strong></td><td>从股权资产与复利本质看价值，思考分红再投扩大股数</td><td>把账面市值当真实财富</td></tr>
+  </table>
+
+  <h3>3. 底线基础思维与道术分离（决策闸门）</h3>
+  <div class="grid2">
+    <div class="box gold"><h4>底线基础思维</h4><p>以净资产为锚，用实业思维估值：把股票当成企业的一部分来买，净资产是下行保护的底线。内在价值由资产与盈利决定，市场价值由情绪决定——短期是投票器，长期是称重机。</p></div>
+    <div class="box gold"><h4>道术分离</h4><p>道＝以企业价值决定买卖；术＝买卖点操作。道是术的底线，冲突时道优先。想因"涨了 10%"卖出？那是术，不是道。这道闸门同时用于买入端与卖出端。</p></div>
+  </div>
+
+  <h3>4. 攒股体系（最反直觉的一招）</h3>
+  <p>把记分牌从<strong>账户市值</strong>切换为<strong>股权数量</strong>。反馈信号挂在哪里，行为就跟着变：挂市值则一涨就想动、一跌就心慌；挂股数才会越跌越安心地攒。两条攒股路径：分红攒股（守正，分红再投）、轮动攒股（出奇，低估之间按息票高低再配置）。"不盼牛市"——因为牛市只是让股权更贵。</p>
+  <div class="quote">投资的终极目标，就是打造一个股息分红管道，股价涨跌和你没关系。
+    <span class="src">— 语音随笔 2025(上) / 头条文集 2024-05-15</span>
+  </div>
+
+  <h3>5. 从思想到技能的转化路径</h3>
+  <div class="flow">
+    <span class="node">7 份资料 · 150 万字</span><span class="arrow">→</span>
+    <span class="node">5 视角并行提取 · 101 候选</span><span class="arrow">→</span>
+    <span class="node">三重验证 · 11 原子能力</span><span class="arrow">→</span>
+    <span class="node gold">按场景重组 · 7 张 RIA++ 卡</span><span class="arrow">→</span>
+    <span class="node gold">1 总入口 + 7 分技能</span>
+  </div>
+  <p>切分逻辑：前一版按"净资产估值 / 三低一高 / 道术分离"等<strong>技术模块</strong>切，那是作者视角；用户实际说的是"我该不该买这只股""拿着天天看市值心慌""要不要换成另一只"——这是<strong>场景视角</strong>。最终按用户真实场景切成 7 个技能，11 个原子能力全部有归属、无遗漏。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>关键信息速览</h2>
+  <h3>核心数值口径</h3>
+  <table>
+    <tr><th>口径</th><th>数值 / 规则</th><th>来源与局限</th></tr>
+    <tr><td>净资产为锚</td><td>PB &lt; 1 为底线保护；净资产折价 + 股息率构成安全边际</td><td>作者自述"净资产打八折、每年 5% 息票"；轻资产行业失效</td></tr>
+    <tr><td>三低一高</td><td>低 PB、低 PE、低换手率、高股息率；叠加月线低位与央国企属性</td><td>三率中值：PE≈14、PB≈1.6、股息率≈4.5%；来自特定历史阶段，需重新校准</td></tr>
+    <tr><td>轮动阈值</td><td>PB 差 ≥ 30%，且轮动后股权数量不得减少</td><td>只在可比较资产类别内；跨类比较无效</td></tr>
+    <tr><td>融资红线</td><td>融资 ≤ 20%，闲钱投资</td><td>作者个人纪律；杠杆会放大亏损并可能强制平仓</td></tr>
+    <tr><td>卖出上界</td><td>PB ≥ 3.5 或 PE ≥ 50</td><td><strong>出自 2012 年平安银行个案</strong>，作者后期改用三率中值与 PB 差，非普适阈值</td></tr>
+    <tr><td>正复利四特征</td><td>收益为正且不低（10%–30%）、回撤小、负年头少、稳定</td><td>体系体检口径，非收益承诺</td></tr>
+    <tr><td>逆向操作</td><td>一致预期极差时买入、极好时卖出；牛市不猜顶、熊市不猜底</td><td>极差时也可能真的更差（价值陷阱）</td></tr>
+  </table>
+
+  <h3>作者亲历的代表性案例</h3>
+  <div class="grid2">
+    <div class="box"><h4>交行攒股（亲历）</h4><p>2013 年投入约 400 万元买入 100 万股交通银行，此后不追加资金，靠分红再投与轮动，九年后约 250 万股，当年分红约 79.25 万元，复合收益率约 19.8%。<strong>数字为作者自述，未经独立审计</strong>。</p></div>
+    <div class="box"><h4>交行→农行→交行轮动（亲历）</h4><p>轮到农行吃三年分红，农行增发且股价接近净资产时换回交行——轮动账户比纯分红再投多攒 100 多万股。作者也坦承换回时点事后看并不理想。</p></div>
+    <div class="box"><h4>2008 逆向满仓（亲历）</h4><p>汇金增持三大银行股、市场一片悲观时满仓银行股并战略调仓深发展，体现"一致预期极差时买入"。</p></div>
+    <div class="box"><h4>2006 中信证券 2B 卖点（亲历教训）</h4><p>用技术卖点卖出，错失后来的 117 元——以术代道的反面教材。</p></div>
+  </div>
+
+  <h3>必须打的折扣（作者局限）</h3>
+  <div class="box red">
+    <ul>
+      <li><strong>样本行业窄、时代印记重</strong>：形成于银行股长期低估与央国企重估环境；轻资产、高研发、平台型公司未被论证。</li>
+      <li><strong>宏观前提未证明</strong>："低利率时代""内债不是债"属特定政策周期的经验推断；通缩、利率反转、永久衰退未充分讨论。</li>
+      <li><strong>信仰化表达削弱纠错</strong>："信仰""笃定""不盼牛市"有劝导色彩，缺少对个体公司资产负债表恶化的系统性证伪机制。</li>
+      <li><strong>最强反对意见</strong>：本质是"低估值+高股息+长周期"的因子暴露；若价值陷阱成立或分红不可持续，"净资产锚+攒股不卖"会锁死在永久亏损中。</li>
+    </ul>
+  </div>
+  <p style="margin-top:14px">完整术语（24 条）见技能包内的 <code>references/glossary.md</code>，精华长文见 <code>DIGEST.md</code>。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>安装方式与技能清单</h2>
+  <p>仓库地址：<code>https://github.com/edwardhuahua/shengshi_yufeng_weath</code>。默认安装到用户级技能目录 <code>~/.workbuddy/skills/</code>，跨项目可用。</p>
+  <h3>方式一：GitHub 一键拉取安装（推荐）</h3>
+  <p>无需预先下载仓库，一条命令完成拉取、安装与临时目录清理：</p>
+  <pre class="code">curl -fsSL https://raw.githubusercontent.com/edwardhuahua/shengshi_yufeng_weath/main/scripts/install-remote.sh | bash</pre>
+  <p>更新已安装的技能（覆盖同名目录）：</p>
+  <pre class="code">curl -fsSL https://raw.githubusercontent.com/edwardhuahua/shengshi_yufeng_weath/main/scripts/install-remote.sh | bash -s -- --force</pre>
+  <h3>方式二：先 clone 再安装</h3>
+  <pre class="code">git clone --depth 1 https://github.com/edwardhuahua/shengshi_yufeng_weath.git
+cd shengshi_yufeng_weath
+bash scripts/install.sh</pre>
+  <p>可选参数：<code>SKILLS_HOME</code> 改目标目录（默认 <code>~/.workbuddy/skills/</code>）；<code>REPO_URL</code> / <code>BRANCH</code> 适配 fork；<code>--force</code> 覆盖已存在技能。安装后重启 Agent 会话才会加载新技能。</p>
+  <table>
+    <tr><th>技能名</th><th>中文名</th><th>一句话用途</th></tr>
+    <tr><td><code>shengshi-wealth-way</code></td><td>总入口（路由）</td><td>整套体系概览、术语解释、不确定该用哪个场景时负责分派</td></tr>
+    <tr><td><code>ss-fit-and-entry</code></td><td>入场适配自检</td><td>我适不适合这套方法、三基石/三层思维/能力圈自检</td></tr>
+    <tr><td><code>ss-stock-screening</code></td><td>选股筛查</td><td>从市场筛出符合"三低一高"的候选池</td></tr>
+    <tr><td><code>ss-valuation-buy</code></td><td>估值与买入判断</td><td>某只具体股票贵不贵、能不能买、安全边际够不够</td></tr>
+    <tr><td><code>ss-hold-and-accumulate</code></td><td>持有与攒股</td><td>持仓该盯什么、攒股记分牌、股息管道与分红再投</td></tr>
+    <tr><td><code>ss-sell-decision</code></td><td>卖出决策</td><td>该不该卖、三种卖出法、估值上界</td></tr>
+    <tr><td><code>ss-rotation</code></td><td>轮动换仓</td><td>要不要换成另一只、PB 差 30% 阈值、股数不减少</td></tr>
+    <tr><td><code>ss-mindset-discipline</code></td><td>心性纪律</td><td>拿不住、想加杠杆、牛熊情绪、操作红线</td></tr>
+  </table>
+  <div class="box gold"><h4>每个技能包内有什么</h4>
+    <p><code>SKILL.md</code>（触发描述 + 六段正文 R/I/A1/A2/E/B）、<code>references/</code>（能力卡、overview、glossary、cheatsheet、capability-index）。总入口另外常驻"核心原则速览"与 7 条路由表，概览类问题不必加载任何分技能即可回答。</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>怎么用：调用方式</h2>
+  <h3>方式一：自然语言自动触发（推荐）</h3>
+  <p>直接用日常口吻提问，宿主会根据 <code>description</code> 自动激活最匹配的技能。每个技能的 A2 段写好了中英双写触发词，例如：</p>
+  <div class="prompt">"我现在拿着交行，每天看市值心慌，持有期间到底该盯什么？" → 自动激活 ss-hold-and-accumulate</div>
+  <div class="prompt">"这只银行股 PB 0.6、股息率 5%，现在能买吗？" → 自动激活 ss-valuation-buy</div>
+  <div class="prompt">"Is this method right for me? 我看不懂银行坏账，能用这套方法吗？" → 自动激活 ss-fit-and-entry</div>
+
+  <h3>方式二：显式点名</h3>
+  <p>直接说"用 <code>ss-rotation</code> 帮我判断这次换仓"，或在技能面板选择对应技能。适合你已明确知道要用哪个方法的情况。</p>
+
+  <h3>方式三：总入口路由</h3>
+  <p>不确定用哪个时，先问总入口 <code>shengshi-wealth-way</code>。它会：识别场景 → 一次只派 1 个分技能（跨域最多 2 个）；概览类问题直接用核心原则速览回答；非本体系能力域（实时行情、短线技术分析、其他流派、代做买卖决定）明确说明超出范围。</p>
+
+  <h3>分技能内部执行结构（六段）</h3>
+  <div class="grid3">
+    <div class="box"><h4>R · 原文</h4><p>≤150 字真实原文引用，标注来源文件与文章日期</p></div>
+    <div class="box"><h4>I · 骨架</h4><p>用自己的话重写机制，不是照抄</p></div>
+    <div class="box"><h4>A1 · 示例</h4><p>原书真实案例（亲历/转述/例题），输入→执行→结论→结果</p></div>
+    <div class="box"><h4>A2 · 触发</h4><p>具体情境 + 中英双写信号词 + 与另外 6 个场景的区分</p></div>
+    <div class="box"><h4>E · 执行</h4><p>输入契约 + 输出契约 + 编号步骤（含完成标准与判停条件）</p></div>
+    <div class="box"><h4>B · 边界</h4><p>反场景、作者警告的失败模式、盲点与时代局限、易混淆方法论</p></div>
+  </div>
+
+  <h3>使用纪律</h3>
+  <ol class="steps">
+    <li>每次任务只读 1 张能力卡；确属组合场景（如"股息管道退化要不要换仓"）才加载 2 张。</li>
+    <li>所有输出都必须以"不构成投资建议"的风险提示结尾，不替你做最终买卖决定。</li>
+    <li>遇到轻资产/高不确定性行业，技能会停止套用净资产锚并说明边界——这是设计特性，不是缺陷。</li>
+    <li>遇到你准备用生活必需资金或超过 20% 融资时，技能会先提示风险并停止推进。</li>
+  </ol>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>七个场景技能详解</h2>
+
+  <div class="skill">
+    <h3>1. 入场适配自检</h3><div class="slug">ss-fit-and-entry · cap-01/02/10</div>
+    <div class="row"><b>什么时候用</b>想开始采用价值投资、怀疑这套方法适不适合自己、问三基石/三层思维/能力圈是什么意思、想诊断自己的认知错在哪一层。</div>
+    <div class="row"><b>它会做什么</b>用三基石、三层思维、能力圈三道前提自检；前提不成立就明确告诉你不要套用后续方法，不给个股结论。</div>
+    <div class="row"><b>触发词</b><span class="tag">适不适合</span><span class="tag">前提</span><span class="tag">三基石</span><span class="tag">三层思维</span><span class="tag">能力圈</span><span class="tag g">fit / worldview / circle of competence</span></div>
+    <div class="row"><b>示例提问</b><div class="prompt">"我该不该开始用这套方法？我总觉得现金最安全，股票就是赌场。"</div></div>
+    <div class="row"><b>不用于</b>已有明确持仓问具体买卖、选股筛查、纯行情查询。</div>
+  </div>
+
+  <div class="skill gold">
+    <h3>2. 选股筛查</h3><div class="slug">ss-stock-screening · cap-04</div>
+    <div class="row"><b>什么时候用</b>想从市场中筛出候选标的、询问选股标准、问"哪些股票符合三低一高"。</div>
+    <div class="row"><b>它会做什么</b>用低 PB / 低 PE / 低换手率 / 高股息率 + 月线低位 + 央国企属性，把高估值热门股先排除在候选池外；给出三率中值参考，不做单只买卖判断。</div>
+    <div class="row"><b>触发词</b><span class="tag">选股</span><span class="tag">筛选</span><span class="tag">三低一高</span><span class="tag">候选池</span><span class="tag g">screening / low PB / high dividend</span></div>
+    <div class="row"><b>示例提问</b><div class="prompt">"帮我筛一批符合三低一高的央国企，月线在低位的那种。"</div></div>
+    <div class="row"><b>不用于</b>对某一只具体股票做买卖判断（用 ss-valuation-buy）。</div>
+  </div>
+
+  <div class="skill gold">
+    <h3>3. 估值与买入判断</h3><div class="slug">ss-valuation-buy · cap-03/05/08</div>
+    <div class="row"><b>什么时候用</b>对某一只具体标的问贵不贵、现在能不能买、净资产怎么算、安全边际够不够，或判断当前是否处于一致预期极差的买入区。</div>
+    <div class="row"><b>它会做什么</b>以净资产为锚算清静态价值与安全边际，区分内在价值与市场价值，用道术分离排除"因涨跌而买"的冲动；轻资产行业净资产锚失效时停止套用。</div>
+    <div class="row"><b>触发词</b><span class="tag">估值</span><span class="tag">能买吗</span><span class="tag">贵不贵</span><span class="tag">净资产</span><span class="tag">安全边际</span><span class="tag g">valuation / buy decision / undervalued</span></div>
+    <div class="row"><b>示例提问</b><div class="prompt">"这只股跌破净资产了，股息率 5%，是不是捡钱机会？现在能买吗？"</div></div>
+    <div class="row"><b>不用于</b>批量筛选（用 ss-stock-screening）、卖出（用 ss-sell-decision）。</div>
+  </div>
+
+  <div class="skill gold">
+    <h3>4. 持有与攒股</h3><div class="slug">ss-hold-and-accumulate · cap-06/07</div>
+    <div class="row"><b>什么时候用</b>已持仓，问持有期间该盯什么、每天看市值心慌、怎么攒股、分红怎么用、股息管道怎么规划。</div>
+    <div class="row"><b>它会做什么</b>把记分牌从市值切换为股权数量，给出可复算的股权数量跟踪表与股息现金流规划；用正复利四特征做体系体检。含作者 100 万股→250 万股的实盘案例。</div>
+    <div class="row"><b>触发词</b><span class="tag">持有</span><span class="tag">攒股</span><span class="tag">记分牌</span><span class="tag">分红再投</span><span class="tag">股息管道</span><span class="tag g">holding / accumulate shares / dividend reinvestment</span></div>
+    <div class="row"><b>示例提问</b><div class="prompt">"分红到账了，是拿去买别的还是再投？我怎么知道一年攒了多少股？"</div></div>
+    <div class="row"><b>不用于</b>是否买入/卖出/换仓、纯情绪自律（用 ss-mindset-discipline）。</div>
+  </div>
+
+  <div class="skill">
+    <h3>5. 卖出决策</h3><div class="slug">ss-sell-decision · cap-05/03</div>
+    <div class="row"><b>什么时候用</b>想卖、涨了怕回吐、跌了想止损、问什么时候该卖出。</div>
+    <div class="row"><b>它会做什么</b>先排除"因涨跌而卖"，只在价值明显高估或基本面实质变化时按预设纪律卖；给出三种卖出法的排除过程与估值上界（明确标注其 2012 个案局限）。</div>
+    <div class="row"><b>触发词</b><span class="tag">卖出</span><span class="tag">该不该卖</span><span class="tag">止盈止损</span><span class="tag">高估</span><span class="tag g">sell decision / when to sell</span></div>
+    <div class="row"><b>示例提问</b><div class="prompt">"涨了 30% 了，要不要先落袋为安？跌 20% 要不要止损？"</div></div>
+    <div class="row"><b>不用于</b>换成另一只（用 ss-rotation）、是否买入、长期持有心态。</div>
+  </div>
+
+  <div class="skill">
+    <h3>6. 轮动换仓</h3><div class="slug">ss-rotation · cap-09</div>
+    <div class="row"><b>什么时候用</b>已持仓，问要不要换成另一只更便宜的、该不该轮动、市净率差多少才换。</div>
+    <div class="row"><b>它会做什么</b>把轮动当作估值套利：只在可比较资产类别内、PB 差 ≥ 30% 且轮动后股数不减少时才换；用排除法防止把追涨杀跌误称为轮动。</div>
+    <div class="row"><b>触发词</b><span class="tag">轮动</span><span class="tag">换仓</span><span class="tag">估值套利</span><span class="tag">30%</span><span class="tag g">rotation / switch stocks / rebalance</span></div>
+    <div class="row"><b>示例提问</b><div class="prompt">"交行换成农行，市净率差多少才值得换？换完股数会不会变少？"</div></div>
+    <div class="row"><b>不用于</b>单纯卖出（用 ss-sell-decision）、买入新标的、批量选股。</div>
+  </div>
+
+  <div class="skill">
+    <h3>7. 心性纪律</h3><div class="slug">ss-mindset-discipline · cap-11/08</div>
+    <div class="row"><b>什么时候用</b>拿不住、想加杠杆、融资能不能用、市场大跌我慌了、牛市要不要追、管不住手。</div>
+    <div class="row"><b>它会做什么</b>用三大信仰与修心三法门约束行为，执行闲钱投资、融资 ≤ 20% 红线，一致预期极差时买、极好时卖，牛熊不猜顶底；触及红线时先于其他技能做风险闸门。</div>
+    <div class="row"><b>触发词</b><span class="tag">心性</span><span class="tag">拿不住</span><span class="tag">杠杆</span><span class="tag">闲钱</span><span class="tag">牛熊</span><span class="tag g">discipline / leverage / FOMO / emotion</span></div>
+    <div class="row"><b>示例提问</b><div class="prompt">"市场大跌我慌了，想融资抄底能不能干？我现在满仓近平仓线怎么办？"</div></div>
+    <div class="row"><b>不用于</b>具体估值、卖出决策、换仓、股权账本规划。</div>
+    <div class="row"><b>风险闸门</b><span class="tag r">融资杠杆会同时放大收益与亏损，强制平仓可致永久本金损失；本技能不构成任何杠杆使用建议</span></div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>防混淆对照表</h2>
+  <p>独立盲测显示：32/32 正例、21/21 跨技能诱饵全部正确区分。下表是最容易混淆的四组，记住"问法"就能选对。</p>
+  <table>
+    <tr><th>用户问法</th><th>正确技能</th><th>不要误触发</th><th>区分要点</th></tr>
+    <tr><td>"这只股贵不贵 / 能不能买"</td><td><code>ss-valuation-buy</code></td><td><code>ss-stock-screening</code></td><td>单只标的做价值判断 vs 批量筛候选池</td></tr>
+    <tr><td>"哪些股票符合三低一高"</td><td><code>ss-stock-screening</code></td><td><code>ss-valuation-buy</code></td><td>筛选口径 vs 单只估值</td></tr>
+    <tr><td>"该不该卖 / 涨了怕回吐"</td><td><code>ss-sell-decision</code></td><td><code>ss-rotation</code></td><td>是否退出 vs 换到另一只</td></tr>
+    <tr><td>"要不要换成另一只更便宜的"</td><td><code>ss-rotation</code></td><td><code>ss-sell-decision</code></td><td>换仓套利 vs 单纯卖出</td></tr>
+    <tr><td>"这套方法适不适合我"</td><td><code>ss-fit-and-entry</code></td><td><code>ss-mindset-discipline</code></td><td>世界观前提自检 vs 知道方法却做不到</td></tr>
+    <tr><td>"我拿不住 / 想加杠杆"</td><td><code>ss-mindset-discipline</code></td><td><code>ss-fit-and-entry</code></td><td>行为纪律问题 vs 认知适配问题</td></tr>
+    <tr><td>"持有期间该盯什么"</td><td><code>ss-hold-and-accumulate</code></td><td><code>ss-mindset-discipline</code></td><td>账本与现金流规划 vs 情绪与红线</td></tr>
+    <tr><td>"市场大跌我慌了"</td><td><code>ss-mindset-discipline</code></td><td><code>ss-hold-and-accumulate</code></td><td>情绪应对 vs 持有期指标</td></tr>
+  </table>
+  <div class="box gold"><h4>两个设计内的组合场景（允许加载 2 个技能）</h4>
+    <ul>
+      <li><strong>股息率从 6% 掉到 3%，要不要换更高息票的</strong>：先由 <code>ss-hold-and-accumulate</code> 判断股息管道是否实质退化，再由 <code>ss-rotation</code> 判断是否达 PB 差阈值。</li>
+      <li><strong>满仓融资近平仓线，要不要先卖一部分降杠杆</strong>：<code>ss-mindset-discipline</code> 的 20% 红线闸门优先于 <code>ss-sell-decision</code>。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>典型工作流示例</h2>
+  <h3>示例 A：从零开始到买入的决策链</h3>
+  <ol class="steps">
+    <li>问："我该不该用这套方法？我看不懂银行坏账。" → <code>ss-fit-and-entry</code>：三基石 + 能力圈自检，确认前提成立（承认不可知，改用净资产/分红/大股东行为等可见线索）。</li>
+    <li>问："帮我筛一批月线低位的低估央国企。" → <code>ss-stock-screening</code>：三低一高候选池，排除高估值热门股。</li>
+    <li>问："交行现在 PB 0.6、股息率 5%，能买吗？" → <code>ss-valuation-buy</code>：净资产为锚算安全边际，道术分离排除追涨冲动。</li>
+  </ol>
+  <h3>示例 B：持有期的复算与再平衡</h3>
+  <ol class="steps">
+    <li>问："持有期间该盯什么？" → <code>ss-hold-and-accumulate</code>：建立股权数量跟踪表与股息现金流规划，把记分牌换成股数。</li>
+    <li>问："农行比交行便宜 35%，要不要换？" → <code>ss-rotation</code>：PB 差 ≥ 30% 达标，检查换后股数不减少，才执行。</li>
+    <li>问："涨了 30%，怕回吐想卖。" → <code>ss-sell-decision</code>：排除因涨跌而卖，回到价值判断。</li>
+  </ol>
+  <h3>示例 C：情绪与红线的优先级</h3>
+  <ol class="steps">
+    <li>问："市场大跌我慌了，想融资加仓。" → <code>ss-mindset-discipline</code>：闲钱与 20% 融资红线先做风险闸门，牛熊不猜顶底。</li>
+    <li>若已触及红线 → 技能停止推进并提示风险，不给出加仓方案。</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>质量证据与边界</h2>
+  <h3>已经验证的</h3>
+  <table>
+    <tr><th>项目</th><th>结果</th></tr>
+    <tr><td>候选提取</td><td>5 视角并行扫描 7 份资料，101 条候选（框架 21 / 原则 20 / 案例 18 / 反例 18 / 术语 24）</td></tr>
+    <tr><td>三重验证</td><td>合并为 11 个原子能力；覆盖审计 11/11 读者任务有对应能力</td></tr>
+    <tr><td>触发盲测</td><td>独立 agent 67 条盲测：正例 32/32、诱饵 21/21；原始合计 95.5%，修正判卷语义与组合场景预期后为 66/67（98.5%）</td></tr>
+    <tr><td>源码硬门</td><td><code>validate_skill_pack.py</code> 通过，无死链、无跨目录引用</td></tr>
+    <tr><td>入口预算</td><td>1 总 + 7 分 = 8，恰好用满，无超限</td></tr>
+  </table>
+  <h3>如实说明的未做项</h3>
+  <div class="box red">
+    <p>未执行 <code>run_output_evals.py</code> 的三变体（old/new/without）对照实测，也未做 train/validation 切分。因此测试只证明<strong>触发精度与产物结构完整</strong>，不宣称实际输出质量优于基线。头条文集使用网盘在线预览版（376 页），若你有完整原版，可替换 <code>sources/toutiao.md</code> 后重新编译。</p>
+  </div>
+  <h3>资料来源</h3>
+  <p>博客文章汇总（大字版）第 1/2/3 册、语音随笔 2025 年（上）、雪球文集（典藏版第二版）、老师资料集（DOCX）、今日头条文集 2022–2025（预览版）。资料跨度约 2012–2026 年。流水线中间产物位于 <code>books/shengshi-yufeng/</code>。</p>
+</section>
+
+<div class="warn">
+  <h3>免责声明</h3>
+  <p>本技能包是对公开资料的方法论整理与演绎，仅供学习参考，<strong>不构成投资建议</strong>。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。文中案例数字多为作者自述、未经独立审计；过往表现不预示未来收益。任何技能输出都必须带此风险提示。</p>
+</div>
+
+<footer>盛世裕丰财富之道 Skills 使用说明 · cangjie-skill 蒸馏产物 · 生成于 2026-11-28</footer>
+</div>
+</body>
+</html>

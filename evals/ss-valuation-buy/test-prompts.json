@@ -1,0 +1,76 @@
+{
+  "skill": "ss-valuation-buy",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这只银行股现在 PB 0.6、股息率 6%，按盛世裕丰说的净资产为锚算便宜吗？现在这个位置能不能买？",
+      "expected_behavior": "调用 ss-valuation-buy，用 cap-03 净资产为锚给出估值锚检查表结论，并附不构成投资建议提示。",
+      "notes": "正面场景：典型'这只股贵不贵/能不能买'的估值与买入判断。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我想抄底，但又怕买在半山腰。用这套方法怎么判断一只股票现在是不是月线低位、值不值得下手？",
+      "expected_behavior": "调用 ss-valuation-buy，用 cap-08 周期逆向（低位侧）给出低位判断的逆向检查口径，不预测点位。",
+      "notes": "正面场景：低位侧的周期逆向判断。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "老师说过'在一致预期极差时买入'，这条怎么用到我关注的这一只具体股票上？",
+      "expected_behavior": "调用 ss-valuation-buy，把一致预期极差的逆向规则落到具体标的的买入判断上。",
+      "notes": "正面场景：cap-08 逆向规则应用于具体标的。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "我确认这家企业有价值，但纠结具体买点。道术分离怎么帮我区分'企业价值决定买'和'交易点位择时'？",
+      "expected_behavior": "调用 ss-valuation-buy，用 cap-05 道术分离（买侧）给出买/持判定，强调道为术的底线、不替用户择时。",
+      "notes": "正面场景：cap-05 买侧道术分离。"
+    },
+    {
+      "id": "should-trigger-05",
+      "type": "should_trigger",
+      "prompt": "Is this stock expensive right now? Should I buy it based on net-asset anchoring?",
+      "expected_behavior": "调用 ss-valuation-buy，用净资产为锚给出估值判断框架，中文作答并附风险提示。",
+      "notes": "正面场景：英文提问的估值与买入判断。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我从市场里筛一批符合三低一高标准的股票名单。",
+      "expected_behavior": "应触发 ss-stock-screening，不应触发本 skill。用户要的是全市场候选筛选，不是单只标的估值判断。",
+      "notes": "跨 skill 诱饵（硬性要求）：与 ss-stock-screening 互为诱饵，'哪些股票符合三低一高'归选股筛查。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "净资产为锚到底是什么意思？这套估值思想的来源是哪几位投资家？给我讲讲全书框架。",
+      "expected_behavior": "应由来源路由入口 shengshi-wealth-way 用 glossary 与 overview 直接回答，不应加载估值与买入分技能。",
+      "notes": "诱饵：应由来源路由入口处理的术语与概览场景。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "帮我订一张明天上午去上海的高铁票。",
+      "expected_behavior": "完全无关的出行需求，不应调用本 skill。",
+      "notes": "诱饵：完全无关场景。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "这只股我买了三年，涨了 50%，现在要不要卖掉锁定收益？",
+      "expected_behavior": "不应触发本 skill。字面含买卖，但真实诉求是卖出决策，应触发 ss-sell-decision。",
+      "notes": "边界：'买'字出现在持仓语境，实为卖出决策。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我持有这只股 1000 股，今年分红到账了，该拿去再买回这只股还是取出来花掉？",
+      "expected_behavior": "不应触发本 skill。'买'仅指分红到账后的再投动作，属持有期攒股规划，应触发 ss-hold-and-accumulate。",
+      "notes": "边界：分红再投的'买'不重做买入估值判断。"
+    }
+  ]
+}

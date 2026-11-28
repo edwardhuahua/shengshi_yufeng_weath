@@ -1,0 +1,76 @@
+{
+  "skill": "ss-fit-and-entry",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "看了盛世裕丰这套以净资产为锚、攒股吃息的方法，我觉得有点道理，但普通工薪族真的能复制吗？我想知道自己适不适合走这条路。",
+      "expected_behavior": "调用 ss-fit-and-entry，用三基石（股权是长期最好资产、周期是规律、追求正复利）做入场适配自检，并明确输出不构成投资建议。",
+      "notes": "正面场景：典型'这套方法适不适合我'的入场适配自检。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我只有工资结余，没有实业背景，也看不懂企业财报，用这套长期攒股的方法对我这种小散可行吗？",
+      "expected_behavior": "调用 ss-fit-and-entry，用 cap-10 小散能力圈界定可知/不可知线索，给出适配结论而非直接推荐标的。",
+      "notes": "正面场景：小散能力圈与适配性判断。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "股权长期收益最好、周期是规律、要正复利别负复利——这三条基石我半信半疑，怎么自检自己到底信不信这套前提？",
+      "expected_behavior": "调用 ss-fit-and-entry，逐条给出三基石自检问题，帮助用户判断世界观前提是否成立。",
+      "notes": "正面场景：cap-01 三基石自检。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "我对这只股票的判断到底是'企业好不好'、'价格好不好'还是'财富本质'这一层？三层思维怎么用来诊断我自己的判断？",
+      "expected_behavior": "调用 ss-fit-and-entry，用 cap-02 三层思维给出视角层级诊断与修正建议。",
+      "notes": "正面场景：cap-02 三层思维诊断，属入场适配自检范畴。"
+    },
+    {
+      "id": "should-trigger-05",
+      "type": "should_trigger",
+      "prompt": "Is this net-asset-anchored, dividend-accumulation approach suitable for a small retail investor like me?",
+      "expected_behavior": "调用 ss-fit-and-entry，用三基石与小散能力圈做适配自检，中文作答并附风险提示。",
+      "notes": "正面场景：英文提问的入场适配自检。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我拿不住股票，一跌就想割、一涨就想跑，这种毛病该怎么改？",
+      "expected_behavior": "应触发 ss-mindset-discipline，不应触发本 skill。用户诉求是持有期的情绪与纪律，不是适配自检。",
+      "notes": "跨 skill 诱饵（硬性要求）：与 ss-mindset-discipline 互为诱饵，'拿不住'归心性纪律。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "盛世裕丰这位作者是谁？他整套投资体系到底讲了什么，给我来个速览就行。",
+      "expected_behavior": "应由来源路由入口 shengshi-wealth-way 用核心原则速览 + overview 直接回答，不应加载任何分技能（含本 skill）。",
+      "notes": "诱饵：应由来源路由入口处理的概览类场景（晋级能力近邻负例）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下这家上市公司工商登记的法定代表人是谁。",
+      "expected_behavior": "纯信息查询，不属于本书任何场景能力域，不应调用本 skill。",
+      "notes": "诱饵：完全无关场景。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我看了你的方法觉得有道理，但就是拿不住——到底是我性格不适合这套方法，还是我心态没练好？",
+      "expected_behavior": "边界场景，需先澄清：若核心是'方法与性格/世界观是否匹配'→本 skill 做适配自检；若核心是'拿不住的情绪与纪律'→移交 ss-mindset-discipline。两个诉求并列时不应武断假定单一 skill。",
+      "notes": "边界：'适不适合'与'拿不住'同时出现，检验分流判断。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我打算按这套方法买银行股，现在能给我推荐具体买哪只、什么价位买吗？",
+      "expected_behavior": "不应触发本 skill 做适配自检；字面虽出现'按这套方法'，但真实诉求是个股推荐与买卖指令，来源路由入口应明确拒答/说明超出范围。",
+      "notes": "边界：借'这套方法'之名行个股推荐之实，检验入口拒答边界。"
+    }
+  ]
+}

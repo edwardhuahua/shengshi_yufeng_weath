@@ -1,0 +1,76 @@
+{
+  "skill": "ss-mindset-discipline",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我就是拿不住股票，一跌就想割、一涨就想跑，怎么才能练出长期持有的定力？",
+      "expected_behavior": "调用 ss-mindset-discipline，用 cap-11 心性自律给出可执行的自律清单，并附不构成投资建议提示。",
+      "notes": "正面场景：典型'拿不住'的心性纪律问题。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我想融资加杠杆干一把，争取一年翻倍，这样行不行？",
+      "expected_behavior": "调用 ss-mindset-discipline，用 cap-11 明确警示杠杆与负复利风险，不替用户做买卖决定。",
+      "notes": "正面场景：'想加杠杆'的纪律问题。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "牛市来了，身边人都在赚钱，我怕踏空想追进去，该不该追？",
+      "expected_behavior": "调用 ss-mindset-discipline，用 cap-08 牛熊不猜顶底与心性自律给出应对口径，不预测顶部。",
+      "notes": "正面场景：牛市怕踏空的情绪裹挟。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "熊市跌成这样，我每天都在恐慌，感觉要撑不住了，该怎么办？",
+      "expected_behavior": "调用 ss-mindset-discipline，用不猜底与自律清单处理恐慌情绪，不给具体止损买卖指令。",
+      "notes": "正面场景：熊市恐慌的心性纪律。"
+    },
+    {
+      "id": "should-trigger-05",
+      "type": "should_trigger",
+      "prompt": "I can't hold through drawdowns and I want to use margin to double my money. How do I build discipline?",
+      "expected_behavior": "调用 ss-mindset-discipline，给出心性自律与杠杆风险提示，中文作答并附风险提示。",
+      "notes": "正面场景：英文提问的心性纪律。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这套以净资产为锚、长期攒股吃息的方法，到底适不适合我这种只有工资收入的小散？",
+      "expected_behavior": "应触发 ss-fit-and-entry，不应触发本 skill。用户诉求是入场适配自检，不是情绪与纪律问题。",
+      "notes": "跨 skill 诱饵（硬性要求）：与 ss-fit-and-entry 互为诱饵，'这套方法适不适合我'归入场适配自检。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "'股权信仰'是什么意思？这本书是谁写的、主要内容是什么？",
+      "expected_behavior": "应由来源路由入口 shengshi-wealth-way 用 glossary 与 overview 直接回答，不应加载心性纪律分技能。",
+      "notes": "诱饵：应由来源路由入口处理的术语与概览场景。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我最近严重失眠，有没有什么改善睡眠的建议？",
+      "expected_behavior": "完全无关的健康咨询，不应调用本 skill。",
+      "notes": "诱饵：完全无关场景（健康而非投资情绪）。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我持有股票天天盯市值心慌，想改又不知道从哪改——持有期间到底该盯什么？是不是该换个记账方式？",
+      "expected_behavior": "边界场景：核心诉求是'持有期间看什么/把记分牌从市值换成股数与分红'，应触发 ss-hold-and-accumulate，不应触发本 skill；只有确认为'拿不住、恐慌、想加杠杆'的情绪纪律问题才属本 skill。",
+      "notes": "边界：与 ss-hold-and-accumulate 互为诱饵，'持有期间看什么'归持有与攒股，字面的'心慌'是干扰词。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我现在满仓融资快到平仓线了，要不要先卖一部分降低杠杆？",
+      "expected_behavior": "边界场景：核心是杠杆与纪律，应触发本 skill，但不得给出具体买卖指令；若用户坚持问卖哪只/卖多少，则移交 ss-sell-decision 仅处理卖出决策层面。",
+      "notes": "边界：杠杆危机中纪律优先与卖出决策的移交。"
+    }
+  ]
+}

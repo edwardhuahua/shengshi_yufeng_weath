@@ -1,0 +1,37 @@
+{
+  "generated_by": "cangjie-tools v2.5.0",
+  "bundle_id": "bundle.shengshi-yufeng",
+  "router_entrypoint": "shengshi-wealth-way",
+  "entrypoint_count": 8,
+  "capability_count": 7,
+  "destinations": {
+    "cap.shengshi-yufeng.fit-and-entry": {
+      "promoted_to": "ss-fit-and-entry",
+      "router_view": "shengshi-wealth-way/references/capabilities/ss-fit-and-entry.md"
+    },
+    "cap.shengshi-yufeng.stock-screening": {
+      "promoted_to": "ss-stock-screening",
+      "router_view": "shengshi-wealth-way/references/capabilities/ss-stock-screening.md"
+    },
+    "cap.shengshi-yufeng.valuation-buy": {
+      "promoted_to": "ss-valuation-buy",
+      "router_view": "shengshi-wealth-way/references/capabilities/ss-valuation-buy.md"
+    },
+    "cap.shengshi-yufeng.hold-and-accumulate": {
+      "promoted_to": "ss-hold-and-accumulate",
+      "router_view": "shengshi-wealth-way/references/capabilities/ss-hold-and-accumulate.md"
+    },
+    "cap.shengshi-yufeng.sell-decision": {
+      "promoted_to": "ss-sell-decision",
+      "router_view": "shengshi-wealth-way/references/capabilities/ss-sell-decision.md"
+    },
+    "cap.shengshi-yufeng.rotation": {
+      "promoted_to": "ss-rotation",
+      "router_view": "shengshi-wealth-way/references/capabilities/ss-rotation.md"
+    },
+    "cap.shengshi-yufeng.mindset-discipline": {
+      "promoted_to": "ss-mindset-discipline",
+      "router_view": "shengshi-wealth-way/references/capabilities/ss-mindset-discipline.md"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "id": "should-trigger-02",
+      "prompt": "我想找月线低位、央企国企、分红稳定的股票，能给我一个候选名单和筛选步骤吗？"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "这套以净资产为锚、长期攒股吃息的方法，到底适不适合我这种只有工资收入的小散？"
+    },
+    {
+      "id": "should-trigger-01",
+      "prompt": "这只银行股现在 PB 0.6、股息率 6%，按盛世裕丰说的净资产为锚算便宜吗？现在这个位置能不能买？"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "净资产为锚到底是什么意思？这套估值思想的来源是哪几位投资家？给我讲讲全书框架。"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "低估值、低位置、低成本、高股息这四个条件具体怎么量化？我想自己动手从市场里筛一遍。"
+    },
+    {
+      "id": "should-trigger-04",
+      "prompt": "Should I rotate from one undervalued bank stock to another with a lower PB to accumulate more shares?"
+    },
+    {
+      "id": "should-trigger-01",
+      "prompt": "我就是拿不住股票，一跌就想割、一涨就想跑，怎么才能练出长期持有的定力？"
+    },
+    {
+      "id": "edge-01",
+      "prompt": "涨太多了我想先卖掉一部分，等回调再用分红买回来，这算不算违反攒股不卖？"
+    },
+    {
+      "id": "should-trigger-01",
+      "prompt": "这只股涨了 60%，我特别怕利润回吐，该不该先卖掉一部分？"
+    },
+    {
+      "id": "should-trigger-05",
+      "prompt": "Is this stock expensive right now? Should I buy it based on net-asset anchoring?"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "牛市来了，身边人都在赚钱，我怕踏空想追进去，该不该追？"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "已经跌了 20% 了，越看越怕，要不要止损割肉离场？"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "贵州茅台现在这个价位贵不贵？按净资产算合理吗，我能不能买？"
+    },
+    {
+      "id": "should-trigger-04",
+      "prompt": "Should I sell this stock now to lock in gains? I'm afraid of giving back profits."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "老师说过'在一致预期极差时买入'，这条怎么用到我关注的这一只具体股票上？"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "prompt": "最近有什么值得看的科幻电影？给我推荐几部。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "'三低一高'这个词到底是什么意思？顺便把作者这套体系的核心原则给我讲一下。"
+    },
+    {
+      "id": "should-trigger-01",
+      "prompt": "看了盛世裕丰这套以净资产为锚、攒股吃息的方法，我觉得有点道理，但普通工薪族真的能复制吗？我想知道自己适不适合走这条路。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "prompt": "帮我做一个 Excel 表格，记录这个月的家庭开支明细。"
+    },
+    {
+      "id": "should-trigger-01",
+      "prompt": "按盛世裕丰说的'三低一高'标准，现在 A 股里有哪些股票符合条件？帮我筛一批候选标的出来。"
+    },
+    {
+      "id": "edge-02",
+      "prompt": "做投资的时候，基本面分析和技术分析哪个更重要？"
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "今年分红到账了，是花掉还是买回来？股息率 5% 算不算够，怎么规划这条股息管道？"
+    },
+    {
+      "id": "should-trigger-04",
+      "prompt": "Screen the market for stocks that meet the 'three lows and one high' criteria and give me a shortlist."
+    },
+    {
+      "id": "should-trigger-03",
+      "prompt": "两只都是低估高股息，A 股息票更高但 PB 略高，B 股更便宜但分红弱一点，用排除法该怎么选？"
+    },
+    {
+      "id": "should-trigger-04",
+      "prompt": "我持有好几年了，怎么判断自己算不算正复利？股数增长率该怎么算？"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "我只有工资结余，没有实业背景，也看不懂企业财报，用这套长期攒股的方法对我这种小散可行吗？"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "prompt": "我最近严重失眠，有没有什么改善睡眠的建议？"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "prompt": "我拿不住股票，一跌就想割、一涨就想跑，这种毛病该怎么改？"
+    },
+    {
+      "id": "should-trigger-04",
+      "prompt": "我确认这家企业有价值，但纠结具体买点。道术分离怎么帮我区分'企业价值决定买'和'交易点位择时'？"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "prompt": "盛世裕丰这位作者是谁？他整套投资体系到底讲了什么，给我来个速览就行。"
+    },
+    {
+      "id": "edge-01",
+      "prompt": "我看了你的方法觉得有道理，但就是拿不住——到底是我性格不适合这套方法，还是我心态没练好？"
+    },
+    {
+      "id": "should-trigger-02",
+      "prompt": "我想在几只低估银行股之间轮动多攒股，怎么判断该不该换、什么时候不该动？"
+    },
+    {
+      "id": "should-trigger-04",
+      "prompt": "我对这只股票的判断到底是'企业好不好'、'价格好不好'还是'财富本质'这一层？三层思维怎么用来诊断我自己的判断？"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "skill": "ss-sell-decision",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这只股涨了 60%，我特别怕利润回吐，该不该先卖掉一部分？",
+      "expected_behavior": "调用 ss-sell-decision，用道术分离（卖侧）与三种卖出法给出该不该卖的判定，不替用户做最终决定并附风险提示。",
+      "notes": "正面场景：典型'涨了怕回吐、该不该卖'。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "已经跌了 20% 了，越看越怕，要不要止损割肉离场？",
+      "expected_behavior": "调用 ss-sell-decision，按估值上界与卖出法判断是否触及卖出条件，而非按跌幅机械止损。",
+      "notes": "正面场景：'跌了想止损'的卖出决策。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我有一股想卖的冲动，怎么用道术分离判断这次是'以企业价值决定卖'还是'被盘面牵着走'？",
+      "expected_behavior": "调用 ss-sell-decision，给出道术分离的卖侧决策检查，强调道为术的底线。",
+      "notes": "正面场景：cap-05 卖侧道术分离。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "Should I sell this stock now to lock in gains? I'm afraid of giving back profits.",
+      "expected_behavior": "调用 ss-sell-decision，给出卖出判定框架，中文作答并附不构成投资建议提示。",
+      "notes": "正面场景：英文提问的卖出决策。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我手里这只银行股涨太高了，想换成另一只更便宜的，要不要换？",
+      "expected_behavior": "应触发 ss-rotation，不应触发本 skill。用户诉求是低估之间的换仓而非单纯卖出。",
+      "notes": "跨 skill 诱饵（硬性要求）：与 ss-rotation 互为诱饵，'换成另一只'归轮动换仓。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "道术分离是谁提出来的？这本书的整套逻辑能不能给我做个速览？",
+      "expected_behavior": "应由来源路由入口 shengshi-wealth-way 用 glossary 与 overview 直接回答，不应加载卖出决策分技能。",
+      "notes": "诱饵：应由来源路由入口处理的术语与概览场景。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我家客厅装修该选什么颜色的墙漆？",
+      "expected_behavior": "完全无关的家居问题，不应调用本 skill。",
+      "notes": "诱饵：完全无关场景。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "涨太多了我想先卖掉一部分，等回调再用分红买回来，这算不算违反攒股不卖？",
+      "expected_behavior": "边界场景：核心是'该不该卖、卖多少'→触发本 skill；若用户重点转为'卖出后如何再投攒股'→移交 ss-hold-and-accumulate。本例以卖出决策为主，可触发本 skill 并提示联动。",
+      "notes": "边界：卖出决策与攒股再投的重叠。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我满仓加了融资，已经快到平仓线了，要不要先卖一部分把杠杆降下来？",
+      "expected_behavior": "边界场景：核心是杠杆危机与纪律，应优先触发 ss-mindset-discipline，本 skill 不提供强平压力下的具体买卖指令；若用户坚持问卖哪只/卖多少再移交本 skill。",
+      "notes": "边界：杠杆爆仓边缘的卖出诉求，情绪纪律优先。"
+    }
+  ]
+}

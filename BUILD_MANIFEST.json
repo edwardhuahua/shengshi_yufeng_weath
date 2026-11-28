@@ -1,0 +1,45 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "capability-destinations.json": "b1086f025e2f4aa19b0aabdb83851e05fab3c6506d40a722809dc2832dac82bc",
+    "shengshi-wealth-way/SKILL.md": "3fa536916a36f0a427fbb618b4c84802164c86697db36c81a871c7b134507017",
+    "shengshi-wealth-way/references/capabilities/ss-fit-and-entry.md": "e68a02126ee712e6c20364ce51f7391edb503c029555a42347f78b6baf64a96f",
+    "shengshi-wealth-way/references/capabilities/ss-hold-and-accumulate.md": "6aa01be8cef575b0cca4f4ba4a6c75ddae983b1eb8d60ec129a49b45576e5de1",
+    "shengshi-wealth-way/references/capabilities/ss-mindset-discipline.md": "e1bac4ef7faecd03472de966e458467acec0bb9bdca6fe2a13e02da53f49322a",
+    "shengshi-wealth-way/references/capabilities/ss-rotation.md": "a5fa5c45bb8c7cfe22916cf7fa76445f3689a2d72418885dc29e9409ee530d70",
+    "shengshi-wealth-way/references/capabilities/ss-sell-decision.md": "e9c0edf4310f89eeb73cf28fc2888a4f10cef8bfca6baee1132954fbbf158c8a",
+    "shengshi-wealth-way/references/capabilities/ss-stock-screening.md": "01776041bcff8a3ff99565e03c2424b48c1a57eea9c1ae8c2411efb84215bcc6",
+    "shengshi-wealth-way/references/capabilities/ss-valuation-buy.md": "8c22d5b673e9f10c38a2d8b5b6857c1ef996deee8b306b3690f8111766c92c42",
+    "shengshi-wealth-way/references/capability-index.md": "350e842dc4f140764a8581f295aff0300ec247e8d8268acc791d141121154dc5",
+    "shengshi-wealth-way/references/cheatsheet.md": "5185b9b2ecde5b7d7e9a7ffc6edbfeb6997f5cc47682011c98b6e29369bbf306",
+    "shengshi-wealth-way/references/glossary.md": "d312c3b57de8f12a7d5436ec0a033fa0256e692df19fcc4072e2cef0b987dce5",
+    "shengshi-wealth-way/references/overview.md": "9c112fb663f1dd791872ee6d2abb7007cb32e72ec749a13b501f7ffb3f8ef353",
+    "ss-fit-and-entry/SKILL.md": "f6566db2932aa450d817d4b526f0b193a7002b631bc3072c803dd264f975368b",
+    "ss-hold-and-accumulate/SKILL.md": "006e23358a636bad8cbda6cf884542d43ba37080bc137b8b623d56497fad5c6d",
+    "ss-mindset-discipline/SKILL.md": "28f79b8f1a38ee5c7cf1875695c86b88e3a15ea2d6553447b27e46ff1b1df960",
+    "ss-rotation/SKILL.md": "b7b2e0324b88a441c9e65a2a8e20d7a32c9cbdeac128701671677885eceb676c",
+    "ss-sell-decision/SKILL.md": "033436ad910a8d9bcdc361eac5e6cd5440c87e0026c1c220fa9c092ccd00286d",
+    "ss-stock-screening/SKILL.md": "989209df4b79f0bb9b22aa3c39d8c74a802c544fee58b3ac2e2086d541af1b25",
+    "ss-valuation-buy/SKILL.md": "e8c7df0f6993fd39725a7999fd30a7072d1ee857113264aaa68df6fd2b837c8c"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.shengshi-yufeng",
+  "bundle_sha256": "f0199df7fb9282e5bd6ce04944f68cb4b523d70b07c821ae7adccf63a541c3e0",
+  "variant": "pack",
+  "run_id": "run-20261128-230152-40b589",
+  "decision": {
+    "schema_version": 1,
+    "requested": "pack",
+    "selected": "pack",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 7,
+    "capability_count": 7,
+    "reasons": [
+      "用户显式选择 pack，auto 决策器不覆盖用户选择"
+    ],
+    "alternative": "single（1 个入口 + 7 张内部能力卡）",
+    "user_confirmed": true,
+    "preserve_strategy_on_update": true
+  }
+}

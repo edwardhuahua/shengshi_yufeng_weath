@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盛世裕丰财富之道 · 知识图谱全景海报</title>
+<style>
+:root{
+  --navy:#142d47; --navy2:#1e3d5b; --navy3:#2b4d6b;
+  --gold:#a97c2c; --gold2:#c9a35a; --goldL:#f4ead4; --goldB:#e0cb9a;
+  --red:#ad322b; --redL:#f9eae7; --green:#2c6b4e; --greenL:#e7f2ea;
+  --paper:#f6f2e9; --white:#fffdf9; --line:#ded6c4; --ink:#1c2635; --ink2:#48556a; --mute:#7a8593;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ font-size:14px;line-height:1.68}
+.poster{max-width:1280px;margin:0 auto;background:var(--white);box-shadow:0 0 40px rgba(20,45,71,.10)}
+
+/* ---------- 顶部品牌 ---------- */
+.top{background:linear-gradient(120deg,#142d47 0%,#1d3a58 48%,#28455f 100%);color:#fff;position:relative;overflow:hidden;padding:38px 52px 34px}
+.top:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.top:after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border:1px solid rgba(201,163,90,.30);border-radius:50%;
+ box-shadow:0 0 0 44px rgba(201,163,90,.055),0 0 0 88px rgba(201,163,90,.035),0 0 0 132px rgba(201,163,90,.02)}
+.topin{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.brand-line{font-size:11px;letter-spacing:.34em;color:var(--gold2);font-weight:700;margin-bottom:12px}
+h1{font-size:40px;line-height:1.2;margin:0 0 12px;font-weight:800;letter-spacing:.03em}
+h1 em{font-style:normal;color:#f0d9a4}
+.sub{font-size:16px;color:#cbd8e4;margin:0}
+.seal{border:1px solid rgba(201,163,90,.55);border-radius:6px;padding:12px 18px;text-align:right;background:rgba(255,255,255,.045)}
+.seal b{display:block;color:#f0d9a4;font-size:13px;letter-spacing:.14em}
+.seal span{font-size:11px;color:#b9c8d6}
+
+/* ---------- Hero ---------- */
+.hero{padding:30px 52px 32px;background:var(--goldL);border-bottom:1px solid var(--goldB)}
+.hero .claim{font-size:22px;line-height:1.6;font-weight:700;color:#5a431f;max-width:1080px;margin:0 0 20px}
+.hero .claim mark{background:linear-gradient(transparent 62%,rgba(201,163,90,.55) 62%);color:inherit}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.num{background:var(--white);border:1px solid var(--goldB);border-radius:6px;padding:12px 14px;text-align:center}
+.num b{display:block;font-size:25px;color:var(--navy);line-height:1.15;font-weight:800}
+.num span{font-size:11px;color:var(--mute)}
+
+/* ---------- 区块 ---------- */
+.sec{padding:34px 52px 8px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:none}
+.sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+.secno{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:800;border:1px solid var(--goldB);padding:3px 10px;border-radius:3px}
+.sechead h2{font-size:25px;color:var(--navy);margin:0;font-weight:800}
+.sechead .hint{font-size:12px;color:var(--mute);margin-left:auto}
+
+/* ---------- 知识图谱 ---------- */
+.mapbox{background:linear-gradient(180deg,#fbf9f4,#f4f0e6);border:1px solid var(--goldB);border-radius:10px;padding:14px 14px 6px}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--ink2);padding:4px 0 14px}
+.legend i{display:inline-block;width:26px;height:0;border-top:2px solid var(--gold);vertical-align:middle;margin-right:7px}
+.legend i.blue{border-top-color:var(--navy3)}
+.legend i.dash{border-top:2px dashed #b9c4ce}
+.mapnote{background:var(--navy);color:#dbe6f0;border-radius:6px;padding:14px 20px;margin-top:16px;font-size:13px}
+.mapnote b{color:#f0d9a4}
+
+/* ---------- 通用卡片 ---------- */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card.gold{background:#fffbf3;border-color:var(--goldB)}
+.card.navy{background:var(--navy);color:#e3ecf4;border-color:var(--navy)}
+.card.red{background:var(--redL);border-color:#edcfcb}
+.card.green{background:var(--greenL);border-color:#cfe2d5}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.card.gold h3{color:#7a5a22}
+.card.navy h3{color:#f0d9a4}
+.card.red h3{color:var(--red)}
+.card.green h3{color:var(--green)}
+.card p{margin:6px 0}
+.card small{color:var(--mute);font-size:11px}
+.big{font-size:20px;font-weight:800;color:var(--gold);line-height:1.3}
+
+/* ---------- 表格 ---------- */
+table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:13px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-size:12px;letter-spacing:.03em}
+tr:nth-child(even) td{background:#faf8f3}
+td code{background:#edf1f5;color:#8b3d30;padding:1px 5px;border-radius:3px;font-size:12px}
+
+/* ---------- 决策链 ---------- */
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:6px 0 16px}
+.chain .step{flex:1 1 130px;background:var(--navy);color:#fff;padding:14px 12px;text-align:center;position:relative;min-height:104px}
+.chain .step:nth-child(odd){background:var(--navy2)}
+.chain .step b{display:block;font-size:19px;color:#f0d9a4;line-height:1}
+.chain .step span{display:block;font-size:13px;font-weight:700;margin:7px 0 4px}
+.chain .step small{font-size:10px;color:#b6c7d6;line-height:1.4;display:block}
+.chain .step:after{content:"";position:absolute;right:-9px;top:50%;margin-top:-7px;border-left:10px solid var(--navy2);border-top:7px solid transparent;border-bottom:7px solid transparent;z-index:2}
+.chain .step:nth-child(odd):after{border-left-color:var(--navy)}
+.chain .step:last-child:after{display:none}
+
+/* ---------- 技能卡 ---------- */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sk{border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:8px;padding:15px 17px;background:#fff}
+.sk.g{border-left-color:var(--gold)}
+.sk.r{border-left-color:var(--red)}
+.sk h3{margin:0;font-size:16px;color:var(--navy)}
+.sk .slug{font-family:monospace;font-size:11px;color:var(--mute);margin:2px 0 9px}
+.sk dl{margin:0;display:grid;grid-template-columns:60px 1fr;gap:4px 8px;font-size:12px}
+.sk dt{color:var(--gold);font-weight:700}
+.sk dd{margin:0;color:var(--ink2)}
+.kw{display:inline-block;background:var(--navy-l,#eef3f8);border:1px solid #d9e3ec;border-radius:3px;padding:1px 6px;margin:2px 3px 0 0;font-size:11px;color:var(--navy)}
+
+/* ---------- 术语云 ---------- */
+.cloud{display:flex;flex-wrap:wrap;gap:8px}
+.t{background:#fff;border:1px solid var(--goldB);border-radius:20px;padding:5px 13px;font-size:12px;color:#6b5228}
+.t.hi{background:var(--gold);border-color:var(--gold);color:#fff;font-size:14px;font-weight:700}
+.t.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.t.bad{background:var(--redL);border-color:#e6bdb8;color:var(--red)}
+.cloudlabel{font-size:12px;letter-spacing:.1em;color:var(--gold);font-weight:800;margin:14px 0 7px;border-left:3px solid var(--gold);padding-left:9px}
+
+/* ---------- 反例 ---------- */
+.badgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bad{background:var(--redL);border:1px solid #edcfcb;border-radius:6px;padding:12px 14px;font-size:12px}
+.bad b{display:block;color:var(--red);font-size:13px;margin-bottom:4px}
+
+/* ---------- 使用 ---------- */
+.use{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.usebox{background:#f1f5f8;border:1px solid #d7e2ea;border-radius:8px;padding:15px 17px}
+.usebox h3{margin:0 0 6px;color:var(--navy);font-size:15px}
+.usebox p{font-size:12px;margin:5px 0}
+.ex{background:#fff;border:1px dashed #b8c8d5;border-radius:5px;padding:7px 10px;font-size:11px;color:#3c5066;margin-top:6px}
+.installbar{background:#fbf5e8;border:1px solid #ddc493;border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:12px;color:#5c4218}
+.installbar b{display:block;color:#8e6a24;font-size:13px;margin-bottom:5px}
+.installbar code{background:#fff;border:1px solid #e3d3ae;border-radius:4px;padding:3px 8px;font-size:11px;color:#7c5418;word-break:break-all}
+
+footer{background:var(--navy);color:#c3d1de;padding:24px 52px 28px;font-size:12px}
+footer b{color:#f0d9a4}
+footer .disc{margin-top:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;line-height:1.7}
+@media(max-width:980px){.nums{grid-template-columns:repeat(3,1fr)}.g3,.g4,.badgrid,.use{grid-template-columns:repeat(2,1fr)}.skills,.g2{grid-template-columns:1fr}.sec,.top,.hero,footer{padding-left:24px;padding-right:24px}h1{font-size:30px}}
+@media print{body{background:#fff}.poster{box-shadow:none}.top,.card.navy,.mapnote,.chain .step,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="poster">
+
+<!-- 品牌头 -->
+<div class="top">
+  <div class="topin">
+    <div>
+      <div class="brand-line">SHENGSHI YUFENG · WEALTH WAY / KNOWLEDGE ATLAS</div>
+      <h1>盛世裕丰财富之道 <em>·</em> 知识图谱全景</h1>
+      <p class="sub">从 7 份原始资料到 8 个可调用技能 —— 一套可检查、可复算、可坚守的价值投资操作体系</p>
+    </div>
+    <div class="seal"><b>CANJIE DISTILLATION</b><span>7 SOURCES · 1.5M WORDS · 8 ENTRYPOINTS</span></div>
+  </div>
+</div>
+
+<!-- 主张 -->
+<div class="hero">
+  <p class="claim">以<mark>净资产为锚</mark>、以<mark>股权为财富本体</mark>，在月线低位买入低估优质股权并长期攒股吃息，靠<mark>复利与周期规律</mark>让财富自己生长。</p>
+  <div class="nums">
+    <div class="num"><b>8</b><span>可调用入口</span></div>
+    <div class="num"><b>101</b><span>验证前候选</span></div>
+    <div class="num"><b>11</b><span>原子能力</span></div>
+    <div class="num"><b>7</b><span>场景技能</span></div>
+    <div class="num"><b>24</b><span>核心术语</span></div>
+    <div class="num"><b>98.5%</b><span>修正后盲测</span></div>
+  </div>
+</div>
+
+<!-- 01 知识图谱 -->
+<div class="sec">
+  <div class="sechead"><span class="secno">01 / ATLAS</span><h2>核心知识图谱</h2><span class="hint">世界观 → 思维层 → 场景技能</span></div>
+  <div class="mapbox">
+  <svg viewBox="0 0 1100 790" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="盛世裕丰财富之道知识图谱">
+    <defs>
+      <radialGradient id="core"><stop offset="0%" stop-color="#2f5879"/><stop offset="100%" stop-color="#142d47"/></radialGradient>
+      <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9a35a"/><stop offset="100%" stop-color="#a97c2c"/></linearGradient>
+      <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c9a35a"/></marker>
+      <marker id="arb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2b4d6b"/></marker>
+    </defs>
+    <rect x="0" y="0" width="1100" height="790" fill="#fbf9f4"/>
+    <!-- 背景同心环 -->
+    <circle cx="550" cy="395" r="175" fill="none" stroke="#e5d8b8" stroke-width="1" stroke-dasharray="4 7"/>
+    <circle cx="550" cy="395" r="330" fill="none" stroke="#d9e3ec" stroke-width="1" stroke-dasharray="3 8"/>
+    <!-- 中心到基石 -->
+    <g stroke="#c9a35a" stroke-width="3" marker-end="url(#ar)" opacity=".85">
+      <line x1="550" y1="305" x2="550" y2="248"/>
+      <line x1="628" y1="440" x2="656" y2="456"/>
+      <line x1="472" y1="440" x2="444" y2="456"/>
+    </g>
+    <!-- 中心到场景（虚线） -->
+    <g stroke="#9db0c2" stroke-width="1.6" stroke-dasharray="5 5" opacity=".9">
+      <line x1="550" y1="395" x2="550" y2="90"/>
+      <line x1="622" y1="320" x2="785" y2="212"/>
+      <line x1="640" y1="418" x2="830" y2="454"/>
+      <line x1="601" y1="466" x2="690" y2="660"/>
+      <line x1="499" y1="466" x2="410" y2="660"/>
+      <line x1="460" y1="418" x2="270" y2="454"/>
+      <line x1="478" y1="320" x2="315" y2="212"/>
+    </g>
+    <!-- 中心圆 -->
+    <circle cx="550" cy="395" r="90" fill="url(#core)" stroke="#a97c2c" stroke-width="3"/>
+    <circle cx="550" cy="395" r="99" fill="none" stroke="#e0cb9a" stroke-width="1" stroke-dasharray="2 5"/>
+    <text x="550" y="368" text-anchor="middle" fill="#f0d9a4" font-size="17" font-weight="700">盛世裕丰</text>
+    <text x="550" y="398" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="800">财富之道</text>
+    <text x="550" y="425" text-anchor="middle" fill="#b9c8d6" font-size="11">净资产为锚 · 攒股吃息</text>
+    <!-- 内环：三基石 -->
+    <g>
+      <rect x="478" y="172" width="144" height="54" rx="9" fill="url(#goldg)" stroke="#8e6a24"/>
+      <text x="550" y="195" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">股权</text>
+      <text x="550" y="215" text-anchor="middle" fill="#f6e6c4" font-size="11">长期收益最好的资产</text>
+
+      <rect x="635" y="462" width="144" height="54" rx="9" fill="url(#goldg)" stroke="#8e6a24"/>
+      <text x="707" y="485" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">周期</text>
+      <text x="707" y="505" text-anchor="middle" fill="#f6e6c4" font-size="11">牛熊不变规律</text>
+
+      <rect x="321" y="462" width="144" height="54" rx="9" fill="url(#goldg)" stroke="#8e6a24"/>
+      <text x="393" y="485" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">复利</text>
+      <text x="393" y="505" text-anchor="middle" fill="#f6e6c4" font-size="11">财富加速器</text>
+    </g>
+    <!-- 中环：七场景 -->
+    <g font-family="-apple-system,PingFang SC,sans-serif">
+      <g><rect x="460" y="42" width="180" height="52" rx="8" fill="#142d47" stroke="#a97c2c" stroke-width="1.5"/>
+        <text x="550" y="65" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">① 入场适配自检</text>
+        <text x="550" y="83" text-anchor="middle" fill="#b9c8d6" font-size="10">fit-and-entry · 三基石/能力圈</text></g>
+      <g><rect x="720" y="160" width="180" height="52" rx="8" fill="#1e3d5b" stroke="#a97c2c" stroke-width="1.5"/>
+        <text x="810" y="183" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">② 选股筛查</text>
+        <text x="810" y="201" text-anchor="middle" fill="#b9c8d6" font-size="10">stock-screening · 三低一高</text></g>
+      <g><rect x="782" y="435" width="180" height="52" rx="8" fill="#142d47" stroke="#a97c2c" stroke-width="1.5"/>
+        <text x="872" y="458" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">③ 估值与买入</text>
+        <text x="872" y="476" text-anchor="middle" fill="#b9c8d6" font-size="10">valuation-buy · 净资产锚</text></g>
+      <g><rect x="603" y="660" width="180" height="52" rx="8" fill="#1e3d5b" stroke="#a97c2c" stroke-width="1.5"/>
+        <text x="693" y="683" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">④ 持有与攒股</text>
+        <text x="693" y="701" text-anchor="middle" fill="#b9c8d6" font-size="10">hold-accumulate · 股息管道</text></g>
+      <g><rect x="317" y="660" width="180" height="52" rx="8" fill="#142d47" stroke="#a97c2c" stroke-width="1.5"/>
+        <text x="407" y="683" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">⑤ 卖出决策</text>
+        <text x="407" y="701" text-anchor="middle" fill="#b9c8d6" font-size="10">sell-decision · 道术分离</text></g>
+      <g><rect x="138" y="435" width="180" height="52" rx="8" fill="#1e3d5b" stroke="#a97c2c" stroke-width="1.5"/>
+        <text x="228" y="458" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">⑥ 轮动换仓</text>
+        <text x="228" y="476" text-anchor="middle" fill="#b9c8d6" font-size="10">rotation · PB差≥30%</text></g>
+      <g><rect x="202" y="160" width="180" height="52" rx="8" fill="#142d47" stroke="#a97c2c" stroke-width="1.5"/>
+        <text x="292" y="183" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">⑦ 心性纪律</text>
+        <text x="292" y="201" text-anchor="middle" fill="#b9c8d6" font-size="10">mindset · 融资≤20%</text></g>
+    </g>
+    <!-- 外圈注解 -->
+    <g font-size="11" fill="#7a8593">
+      <text x="550" y="26" text-anchor="middle">前提：世界观是否成立</text>
+      <text x="550" y="770" text-anchor="middle">目标：股权数量 × 息票 × 时间</text>
+      <text x="34" y="395" text-anchor="middle" transform="rotate(-90 34 395)">卖出 / 轮动</text>
+      <text x="1066" y="395" text-anchor="middle" transform="rotate(90 1066 395)">选股 / 买入</text>
+    </g>
+  </svg>
+  <div class="legend">
+    <span><i></i>金色实线：三大基石（世界观前提）</span>
+    <span><i class="blue"></i>深蓝节点：七类真实使用场景</span>
+    <span><i class="dash"></i>虚线：场景由核心命题派生</span>
+  </div>
+  </div>
+  <div class="mapnote">图谱读法：<b>先确认前提</b>（三基石、能力圈）→ <b>再定场景</b>（买/持/卖/换/心性）→ <b>每个场景技能都自带原文、案例、执行契约与边界</b>。11 个原子能力全部归并进 7 个场景，无遗漏；总入口 <code>shengshi-wealth-way</code> 负责识别场景并一次分派 1 个（跨域最多 2 个）。</div>
+</div>
+
+<!-- 02 思想架构 -->
+<div class="sec">
+  <div class="sechead"><span class="secno">02 / CORE</span><h2>思想骨架与关键信息</h2><span class="hint">从世界观到记分牌</span></div>
+  <div class="g2">
+    <div class="card gold"><h3>三层思维 · 认知诊断</h3>
+      <p><strong>第一层 正向思维</strong>：研究企业，保证"企业好"。</p>
+      <p><strong>第二层 逆向思维</strong>：思考市场博弈，保证"价格好"。</p>
+      <p><strong>第三层 财富思维</strong>：从股权资产与复利本质看价值，思考分红再投扩大股数。</p>
+      <small>常见错误：只停在第一层——"增长快，贵点也值"，跳过价格检验。</small>
+    </div>
+    <div class="card navy"><h3>道术分离 · 决策闸门</h3>
+      <p><strong>道</strong>：以企业价值决定买卖。<strong>术</strong>：买卖点操作。</p>
+      <p>道是术的底线，冲突时道优先。想因"涨了 10%"卖出？那是术，不是道。</p>
+      <p>同一道闸门用于买入端与卖出端，是日常最高频的决策工具。</p>
+      <small>边界：若估值能力不足，"道"会沦为主观借口。</small>
+    </div>
+  </div>
+  <div class="cloudlabel">记分牌切换 —— 全书最反直觉的一招</div>
+  <table>
+    <tr><th>维度</th><th>市值记分牌（旧）</th><th>股权数量记分牌（新）</th></tr>
+    <tr><td>反馈信号</td><td>账户每日市值涨跌</td><td>持有股数与每年到账分红</td></tr>
+    <tr><td>下跌时的心理</td><td>心慌、想止损、想抓住每一个波动</td><td>同样的钱能买更多股，越跌越安心地攒</td></tr>
+    <tr><td>牛市的意义</td><td>兑现收益的机会</td><td>只是让股权更贵，"不盼牛市"</td></tr>
+    <tr><td>财富的来源</td><td>价差（低买高卖）</td><td>股息分红管道，股价涨跌和你没关系</td></tr>
+    <tr><td>两条攒股路径</td><td>—</td><td>分红攒股（守正：分红再投）＋ 轮动攒股（出奇：低估间按息票再配置）</td></tr>
+  </table>
+  <div class="g3">
+    <div class="card"><h3>底线基础思维</h3><p>以净资产为锚，用实业思维估值：把股票当企业的一部分来买，净资产是下行保护的底线。</p></div>
+    <div class="card"><h3>内在 vs 市场价值</h3><p>内在价值由资产与盈利决定，市场价值由情绪决定。短期是投票器，长期是称重机。</p></div>
+    <div class="card"><h3>正复利四特征</h3><p>收益为正且不低（10%–30%）、回撤小、负年头少、稳定。1%–3% 被作者视作"等同负复利"。</p></div>
+  </div>
+</div>
+
+<!-- 03 决策链 -->
+<div class="sec">
+  <div class="sechead"><span class="secno">03 / FLOW</span><h2>投资决策链路</h2><span class="hint">按用户真实场景排列，不是按技术模块</span></div>
+  <div class="chain">
+    <div class="step"><b>01</b><span>入场适配</span><small>前提成立吗<br>能力圈够吗</small></div>
+    <div class="step"><b>02</b><span>选股筛查</span><small>三低一高<br>月线低位</small></div>
+    <div class="step"><b>03</b><span>估值买入</span><small>净资产锚<br>安全边际</small></div>
+    <div class="step"><b>04</b><span>持有攒股</span><small>换记分牌<br>股息管道</small></div>
+    <div class="step"><b>05</b><span>卖出决策</span><small>排除因涨跌卖<br>高估才卖</small></div>
+    <div class="step"><b>06</b><span>轮动换仓</span><small>PB差≥30%<br>股数不减</small></div>
+    <div class="step"><b>07</b><span>心性纪律</span><small>闲钱·杠杆≤20%<br>不猜顶底</small></div>
+  </div>
+  <div class="card"><h3>两个设计内的组合场景（允许同时加载 2 个技能）</h3>
+    <p><strong>股息率从 6% 掉到 3%，要不要换更高息票的？</strong> → 先由「持有攒股」判断股息管道是否实质退化，再由「轮动换仓」判断是否达 PB 差阈值。</p>
+    <p><strong>满仓融资近平仓线，要不要先卖一部分降杠杆？</strong> → 「心性纪律」的 20% 红线闸门优先于「卖出决策」。</p>
+  </div>
+</div>
+
+<!-- 04 七技能 -->
+<div class="sec">
+  <div class="sechead"><span class="secno">04 / SKILLS</span><h2>七个场景技能全景</h2><span class="hint">每个技能自带 R/I/A1/A2/E/B 六段</span></div>
+  <div class="skills">
+    <div class="sk"><h3>① 入场适配自检</h3><div class="slug">ss-fit-and-entry</div>
+      <dl><dt>触发</dt><dd>适不适合我、三基石/三层思维/能力圈、认知错在哪层</dd>
+      <dt>动作</dt><dd>用三基石＋三层思维＋能力圈三道前提自检；前提不成立就不套用</dd>
+      <dt>边界</dt><dd>只做前提自检，不给个股结论</dd></dl>
+      <div><span class="kw">fit</span><span class="kw">worldview</span><span class="kw">circle of competence</span></div></div>
+    <div class="sk g"><h3>② 选股筛查</h3><div class="slug">ss-stock-screening</div>
+      <dl><dt>触发</dt><dd>筛一批、哪些符合三低一高、候选池</dd>
+      <dt>动作</dt><dd>低 PB/PE/换手率＋高股息＋月线低位＋央国企，先排除高估值热门股</dd>
+      <dt>口径</dt><dd>PE中值≈14、PB中值≈1.6、股息率中值≈4.5%（需按周期校准）</dd></dl>
+      <div><span class="kw">screening</span><span class="kw">low PB</span><span class="kw">high dividend</span></div></div>
+    <div class="sk g"><h3>③ 估值与买入判断</h3><div class="slug">ss-valuation-buy</div>
+      <dl><dt>触发</dt><dd>这只贵不贵、能买吗、安全边际、一致预期极差</dd>
+      <dt>动作</dt><dd>以净资产为锚算静态价值，区分内在/市场价值，道术分离排除追涨冲动</dd>
+      <dt>判停</dt><dd>轻资产行业净资产锚失效时停止套用</dd></dl>
+      <div><span class="kw">valuation</span><span class="kw">buy decision</span><span class="kw">undervalued</span></div></div>
+    <div class="sk g"><h3>④ 持有与攒股</h3><div class="slug">ss-hold-and-accumulate</div>
+      <dl><dt>触发</dt><dd>持有盯什么、看市值心慌、怎么攒股、分红怎么用</dd>
+      <dt>产出</dt><dd>股权数量跟踪表＋股息现金流规划；正复利四特征体检</dd>
+      <dt>案例</dt><dd>100万股交行→250万股 / 年息79.25万 / 19.8%复利（作者自述）</dd></dl>
+      <div><span class="kw">accumulate shares</span><span class="kw">dividend reinvestment</span></div></div>
+    <div class="sk"><h3>⑤ 卖出决策</h3><div class="slug">ss-sell-decision</div>
+      <dl><dt>触发</dt><dd>该不该卖、涨了怕回吐、跌了想止损</dd>
+      <dt>动作</dt><dd>先排除"因涨跌而卖"，只在价值明显高估或基本面实质变化时按纪律卖</dd>
+      <dt>局限</dt><dd>PB≥3.5 或 PE≥50 出自 2012 年平安银行个案，非普适阈值</dd></dl>
+      <div><span class="kw">sell decision</span><span class="kw">when to sell</span></div></div>
+    <div class="sk"><h3>⑥ 轮动换仓</h3><div class="slug">ss-rotation</div>
+      <dl><dt>触发</dt><dd>换成另一只更便宜的、市净率差多少才换</dd>
+      <dt>动作</dt><dd>轮动＝估值套利；PB差≥30% 且换后股数不减少，排除法防追涨杀跌</dd>
+      <dt>判停</dt><dd>只在可比较资产类别内，跨类比较无效</dd></dl>
+      <div><span class="kw">rotation</span><span class="kw">switch stocks</span><span class="kw">30%</span></div></div>
+    <div class="sk r"><h3>⑦ 心性纪律</h3><div class="slug">ss-mindset-discipline</div>
+      <dl><dt>触发</dt><dd>拿不住、想加杠杆、市场大跌我慌了、牛市要不要追</dd>
+      <dt>动作</dt><dd>三大信仰＋修心三法门；闲钱投资、融资≤20%；一致预期极差时买、极好时卖</dd>
+      <dt>红线</dt><dd>触及 20% 融资线时先于其他技能做风险闸门</dd></dl>
+      <div><span class="kw">discipline</span><span class="kw">leverage</span><span class="kw">FOMO</span></div></div>
+    <div class="sk"><h3>总入口 · 来源路由</h3><div class="slug">shengshi-wealth-way</div>
+      <dl><dt>触发</dt><dd>整套体系概览、术语、不确定用哪个场景</dd>
+      <dt>动作</dt><dd>识别场景→一次派 1 个分技能（跨域最多 2 个）；概览类直接用核心原则速览回答</dd>
+      <dt>拒答</dt><dd>实时行情、短线技术、其他流派、代做买卖决定</dd></dl>
+      <div><span class="kw">router</span><span class="kw">overview</span><span class="kw">glossary</span></div></div>
+  </div>
+</div>
+
+<!-- 05 数值口径 -->
+<div class="sec">
+  <div class="sechead"><span class="secno">05 / METRICS</span><h2>关键数值口径速查</h2><span class="hint">数值来自作者经验，均标注局限</span></div>
+  <table>
+    <tr><th>口径</th><th>数值 / 规则</th><th>来源与边界</th></tr>
+    <tr><td>净资产为锚</td><td>PB &lt; 1 为底线保护；净资产折价＋股息率构成安全边际</td><td>"净资产打八折、每年 5% 息票"；轻资产行业失效</td></tr>
+    <tr><td>三低一高</td><td>低 PB、低 PE、低换手率、高股息率＋月线低位＋央国企</td><td>三率中值 PE≈14 / PB≈1.6 / 股息率≈4.5%；特定历史阶段，需重新校准</td></tr>
+    <tr><td>轮动阈值</td><td>PB 差 ≥ 30%，且轮动后股权数量不减少</td><td>只在可比较资产类别内；跨类比较无效</td></tr>
+    <tr><td>融资红线</td><td>融资 ≤ 20%，闲钱投资</td><td>作者个人纪律；杠杆放大亏损、强制平仓可致永久本金损失</td></tr>
+    <tr><td>卖出上界</td><td>PB ≥ 3.5 或 PE ≥ 50</td><td>出自 2012 年平安银行个案；作者后期改用三率中值与 PB 差</td></tr>
+    <tr><td>正复利标准</td><td>收益 10%–30%、回撤小、负年头少、稳定</td><td>体系体检口径，非收益承诺</td></tr>
+    <tr><td>逆向操作</td><td>一致预期极差时买、极好时卖；牛市不猜顶、熊市不猜底</td><td>极差时也可能真的更差（价值陷阱）</td></tr>
+    <tr><td>实盘参照</td><td>100万股→250万股 / 年息79.25万 / 19.8%复利 / 轮动多攒100多万股</td><td>作者自述，未经独立审计，不构成收益预期</td></tr>
+  </table>
+</div>
+
+<!-- 06 术语 -->
+<div class="sec">
+  <div class="sechead"><span class="secno">06 / LEXICON</span><h2>核心术语星图 · 24 条</h2><span class="hint">只收作者赋予特定含义的词</span></div>
+  <div class="cloudlabel">资产与目标</div>
+  <div class="cloud"><span class="t hi">股权</span><span class="t">股权债券</span><span class="t">股息分红管道</span><span class="t">虚拟市值</span><span class="t">兑换券</span><span class="t">核心资产（批判用法）</span></div>
+  <div class="cloudlabel">估值与位置</div>
+  <div class="cloud"><span class="t hi">净资产为锚</span><span class="t">内在价值</span><span class="t">市场价值</span><span class="t">投票器 / 称重机</span><span class="t dark">三低一高</span><span class="t">月线低位</span><span class="t">底线基础思维</span><span class="t">实业思维</span><span class="t">均值回归</span></div>
+  <div class="cloudlabel">行为与复利</div>
+  <div class="cloud"><span class="t hi">攒股</span><span class="t dark">记分牌</span><span class="t">正复利</span><span class="t bad">负复利</span><span class="t">满仓轮动</span><span class="t">三层思维</span><span class="t">投资之道 / 交易之术</span><span class="t">股权信仰</span><span class="t">能力圈</span></div>
+  <div class="card" style="margin-top:16px"><h3>术语的使用方式</h3><p>向总入口问"X 是什么意思"即可调取 <code>references/glossary.md</code> 中的作者原始用法与常识差异。例如"股权"在常识里是交易筹码，在作者这里是"最好的赚钱分红机器"；"记分牌"不是比分工具，而是你选择关注的反馈信号。</p></div>
+</div>
+
+<!-- 07 反例与局限 -->
+<div class="sec">
+  <div class="sechead"><span class="secno">07 / BOUNDARY</span><h2>反例雷达与作者局限</h2><span class="hint">反例比成功案例更有杀伤力</span></div>
+  <div class="badgrid">
+    <div class="bad"><b>想抓住所有高低点</b>作者自述 1997 年做 K 线波段，一年亏掉近半本金。</div>
+    <div class="bad"><b>以涨跌论英雄</b>后视镜总结——用股价结果倒推决策对错，会否定正确过程。</div>
+    <div class="bad"><b>把周期红利当能力</b>银行股低估修复赚的钱，不区分 β 与 α，周期反转时原样还回。</div>
+    <div class="bad"><b>融资杠杆</b>20% 是作者给自己设的上限；一次强平就能抹掉多年正复利。</div>
+    <div class="bad"><b>追"未来"、为预期付高价</b>180 亿买"未来"，还是买两家机场"现在的净资产"？</div>
+    <div class="bad"><b>向大师大 V 要确定性</b>"知识代替不了经历"；别人的笃定，后果由你自己承担。</div>
+  </div>
+  <div class="cloudlabel">读这套方法要打的折扣</div>
+  <div class="g2">
+    <div class="card red"><h3>样本窄 · 时代印记重</h3><p>形成于银行股长期低估与央国企重估环境；轻资产、高研发、平台型公司未被论证。缺成长股、科技股、海外市场的失败案例与修正过程。</p></div>
+    <div class="card red"><h3>宏观前提未证明</h3><p>"低利率时代""内债不是债"属特定政策周期的经验推断；通缩、利率反转、行业永久衰退未充分讨论。</p></div>
+    <div class="card red"><h3>信仰化削弱纠错</h3><p>"信仰""笃定""不盼牛市"有强烈劝导色彩；缺少对个体公司资产负债表恶化、政策转向的系统性证伪机制。</p></div>
+    <div class="card red"><h3>最强反对意见</h3><p>本质是"低估值＋高股息＋长周期"的因子暴露，超额收益高度依赖 A 股特定阶段的银行股低估修复。价值陷阱或分红不可持续时，"净资产锚＋攒股不卖"会锁死在永久亏损中。</p></div>
+  </div>
+</div>
+
+<!-- 08 使用 -->
+<div class="sec">
+  <div class="sechead"><span class="secno">08 / USAGE</span><h2>如何使用这套 Skills</h2><span class="hint">GitHub 一键拉取安装 · github.com/edwardhuahua/shengshi_yufeng_weath</span></div>
+  <div class="installbar"><b>一键安装 · 从 GitHub 直接拉取</b>
+    <code>curl -fsSL https://raw.githubusercontent.com/edwardhuahua/shengshi_yufeng_weath/main/scripts/install-remote.sh | bash</code>
+    <div style="margin-top:6px">更新：同一命令末尾改为 <code>bash -s -- --force</code>；改目录用 <code>SKILLS_HOME</code>。</div>
+  </div>
+  <div class="use">
+    <div class="usebox"><h3>A · 自然语言自动触发</h3><p>直接用日常口吻提问，宿主按 description 自动激活最匹配的技能。</p>
+      <div class="ex">"拿着交行天天看市值心慌，该盯什么？" → ss-hold-and-accumulate</div>
+      <div class="ex">"PB 0.6、股息率 5%，现在能买吗？" → ss-valuation-buy</div></div>
+    <div class="usebox"><h3>B · 显式点名</h3><p>直接说"用 ss-rotation 帮我判断这次换仓"，或在技能面板选择。</p>
+      <div class="ex">适合你已明确知道要用哪个方法的情况</div>
+      <div class="ex">8 个技能名见第 04 区</div></div>
+    <div class="usebox"><h3>C · 总入口路由</h3><p>不确定用哪个时先问 shengshi-wealth-way，它识别场景并分派。</p>
+      <div class="ex">概览/术语问题：不加载任何分技能，直接答</div>
+      <div class="ex">非能力域：明确说明超出范围</div></div>
+  </div>
+  <div class="cloudlabel">四组最易混淆的问法</div>
+  <table>
+    <tr><th>用户问法</th><th>正确技能</th><th>不要误触发</th><th>区分要点</th></tr>
+    <tr><td>这只股贵不贵 / 能不能买</td><td>valuation-buy</td><td>stock-screening</td><td>单只估值 vs 批量筛选</td></tr>
+    <tr><td>哪些股票符合三低一高</td><td>stock-screening</td><td>valuation-buy</td><td>候选池 vs 单只判断</td></tr>
+    <tr><td>该不该卖 / 涨了怕回吐</td><td>sell-decision</td><td>rotation</td><td>退出 vs 换到另一只</td></tr>
+    <tr><td>要不要换成另一只更便宜的</td><td>rotation</td><td>sell-decision</td><td>换仓套利 vs 单纯卖出</td></tr>
+    <tr><td>这套方法适不适合我</td><td>fit-and-entry</td><td>mindset-discipline</td><td>认知适配 vs 行为纪律</td></tr>
+    <tr><td>拿不住 / 想加杠杆</td><td>mindset-discipline</td><td>fit-and-entry</td><td>做不到 vs 不懂</td></tr>
+    <tr><td>持有期间该盯什么</td><td>hold-and-accumulate</td><td>mindset-discipline</td><td>账本规划 vs 情绪应对</td></tr>
+    <tr><td>市场大跌我慌了</td><td>mindset-discipline</td><td>hold-and-accumulate</td><td>红线闸门 vs 持有指标</td></tr>
+  </table>
+  <div class="g3">
+    <div class="card green"><h3>已验证</h3><p>独立盲测 67 条：正例 32/32、跨技能诱饵 21/21；修正判卷语义与组合场景预期后 66/67（98.5%）。源码硬门通过，无死链。</p></div>
+    <div class="card"><h3>如实未做</h3><p>未跑三变体（old/new/without）输出对照实测，故只证明触发精度与结构完整，不宣称输出质量优于基线。</p></div>
+    <div class="card"><h3>资料构成</h3><p>博客三册、语音随笔 2025(上)、雪球文集、老师资料集(DOCX)、今日头条文集 2022–2025(网盘预览版)，跨度约 2012–2026。</p></div>
+  </div>
+</div>
+
+<footer>
+  <div><b>资料来源</b>　盛世裕丰博客文章汇总（大字版）第 1–3 册 · 语音随笔 2025 年（上）· 雪球文集典藏版第二版 · 老师资料集 · 今日头条文集 2022–2025 ·　<b>蒸馏流水线</b>　cangjie-skill v2.5.0</div>
+  <div class="disc"><b>免责声明</b>　本海报是对公开资料的方法论整理与演绎，仅供学习参考，<b>不构成投资建议</b>。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。文中案例数字多为作者自述、未经独立审计；过往表现不预示未来收益。</div>
+</footer>
+
+</div>
+</body>
+</html>
